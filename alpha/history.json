@@ -1,0 +1,1471 @@
+{
+  "schema_version": 1,
+  "kind": "project_authored_event_facts_only",
+  "events": [
+    {
+      "id": "gustav-2008-louisiana",
+      "title": "Gustav landfall near Cocodrie",
+      "category": "weather",
+      "description": "Contemporaneous NHC bulletin reports landfall in a region exposed to oil production, refining or fuel distribution.",
+      "geography": "US Louisiana / Gulf of Mexico",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2008-09-01",
+        "precision": "day",
+        "timezone": "America/Chicago"
+      },
+      "first_public": {
+        "at": "2008-09-01T10:00:00-05:00",
+        "date": "2008-09-01",
+        "evidence_id": "gustav-2008-louisiana-source-1",
+        "precision": "minute",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": "America/Chicago"
+      },
+      "evidence": [
+        {
+          "archive_url": "https://www.nhc.noaa.gov/archive/2008/al07/al072008.public.032.shtml",
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "gustav-2008-louisiana-source-1",
+          "locator": "AL072008 advisory 32, 1000 AM CDT 1 September 2008",
+          "published": {
+            "approximate": false,
+            "at": "2008-09-01T10:00:00-05:00",
+            "date": "2008-09-01",
+            "precision": "minute",
+            "timezone": "America/Chicago"
+          },
+          "publisher": "NOAA National Hurricane Center",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "a18990125ff64c0a59275180278e0b5ef9b004c446d5f0ba7758cd83911c1968",
+          "stable_reference": "AL072008 advisory 32, 1000 AM CDT 1 September 2008",
+          "summary": "The dated bulletin reports the named landfall and provides its printed local issuance time.",
+          "url": "https://www.nhc.noaa.gov/archive/2008/al07/al072008.public.032.shtml"
+        }
+      ],
+      "features": {
+        "mechanism": "landfall",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2008-09-01",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "ike-2008-galveston",
+      "title": "Ike landfall at Galveston",
+      "category": "weather",
+      "description": "Contemporaneous NHC bulletin reports landfall in a region exposed to oil production, refining or fuel distribution.",
+      "geography": "US Texas / Gulf of Mexico",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": true,
+        "at": "2008-09-13T02:10:00-05:00",
+        "date": "2008-09-13",
+        "precision": "minute",
+        "timezone": "America/Chicago"
+      },
+      "first_public": {
+        "at": "2008-09-13T02:30:00-05:00",
+        "date": "2008-09-13",
+        "evidence_id": "ike-2008-galveston-source-1",
+        "precision": "minute",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": "America/Chicago"
+      },
+      "evidence": [
+        {
+          "archive_url": "https://www.nhc.noaa.gov/archive/2008/al09/al092008.update.09130730.shtml",
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "ike-2008-galveston-source-1",
+          "locator": "AL092008 tropical cyclone update, 230 AM CDT 13 September 2008",
+          "published": {
+            "approximate": false,
+            "at": "2008-09-13T02:30:00-05:00",
+            "date": "2008-09-13",
+            "precision": "minute",
+            "timezone": "America/Chicago"
+          },
+          "publisher": "NOAA National Hurricane Center",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "69480c05e44b7ebcbd2ced6fe8fc7826bb5ada8ed9a46cb293d762704c58cab3",
+          "stable_reference": "AL092008 tropical cyclone update, 230 AM CDT 13 September 2008",
+          "summary": "The dated bulletin reports the named landfall and provides its printed local issuance time.",
+          "url": "https://www.nhc.noaa.gov/archive/2008/al09/al092008.update.09130730.shtml"
+        }
+      ],
+      "features": {
+        "mechanism": "landfall",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2008-09-13",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "eu-2012-iran",
+      "title": "EU adopts Iranian oil import restrictions",
+      "category": "sanctions",
+      "description": "EU foreign ministers adopted restrictions on Iranian crude and petroleum imports.",
+      "geography": "EU / Iran",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2012-01-23",
+        "precision": "day",
+        "timezone": "Europe/Brussels"
+      },
+      "first_public": {
+        "at": null,
+        "date": null,
+        "evidence_id": null,
+        "precision": "unknown",
+        "status": "not_established",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "eu-2012-iran-source-1",
+          "locator": "Treasury tg1396, 23 January 2012",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2012-01-23",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "US Department of the Treasury",
+          "quality": "official_report",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "7c05eba57cc8fb0242e25001ef1221da4caec460236b303063000513733bfcff",
+          "stable_reference": "Treasury tg1396, 23 January 2012",
+          "summary": "The Treasury welcomed the same-day EU decision to ban Iranian crude and petroleum imports.",
+          "url": "https://home.treasury.gov/news/press-releases/tg1396"
+        }
+      ],
+      "features": {
+        "mechanism": "sanctions_restriction",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2012-01-23",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "sandy-2012-new-jersey",
+      "title": "Post-tropical Sandy landfall in New Jersey",
+      "category": "weather",
+      "description": "Contemporaneous NHC bulletin reports landfall in a region exposed to oil production, refining or fuel distribution.",
+      "geography": "US New Jersey / Atlantic coast",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": true,
+        "at": "2012-10-29T20:00:00-04:00",
+        "date": "2012-10-29",
+        "precision": "minute",
+        "timezone": "America/New_York"
+      },
+      "first_public": {
+        "at": "2012-10-29T20:00:00-04:00",
+        "date": "2012-10-29",
+        "evidence_id": "sandy-2012-new-jersey-source-1",
+        "precision": "minute",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": "America/New_York"
+      },
+      "evidence": [
+        {
+          "archive_url": "https://www.nhc.noaa.gov/archive/2012/al18/al182012.update.10300002.shtml",
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "sandy-2012-new-jersey-source-1",
+          "locator": "AL182012 tropical cyclone update, 800 PM EDT 29 October 2012",
+          "published": {
+            "approximate": false,
+            "at": "2012-10-29T20:00:00-04:00",
+            "date": "2012-10-29",
+            "precision": "minute",
+            "timezone": "America/New_York"
+          },
+          "publisher": "NOAA National Hurricane Center",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "5de98c0d1311bd429c4b1a50646c778f0efb3ccf5bfa01b815c389a034e5fa31",
+          "stable_reference": "AL182012 tropical cyclone update, 800 PM EDT 29 October 2012",
+          "summary": "The dated bulletin reports the named landfall and provides its printed local issuance time.",
+          "url": "https://www.nhc.noaa.gov/archive/2012/al18/al182012.update.10300002.shtml"
+        }
+      ],
+      "features": {
+        "mechanism": "landfall",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2012-10-30",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "opec-2014-target",
+      "title": "OPEC retains its production target",
+      "category": "production_policy",
+      "description": "OPEC retained its 30 million barrel-per-day production level.",
+      "geography": "Austria / OPEC producers",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2014-11-27",
+        "precision": "day",
+        "timezone": "Europe/Vienna"
+      },
+      "first_public": {
+        "at": null,
+        "date": "2014-11-27",
+        "evidence_id": "opec-2014-target-source-1",
+        "precision": "day",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "opec-2014-target-source-1",
+          "locator": "166th OPEC Conference",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2014-11-27",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "OPEC",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "df9f222f66c2f0ceea621547f86419e3b27904f571d6bbb6380eef4a0b922ebe",
+          "stable_reference": "166th OPEC Conference",
+          "summary": "OPEC retained its 30 million barrel-per-day production level.",
+          "url": "https://www.opec.org/pr-detail/84-27-nov-2014.html"
+        }
+      ],
+      "features": {
+        "mechanism": "output_hold",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2014-11-27",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "opec-2016-algiers",
+      "title": "OPEC agrees an Algiers production target range",
+      "category": "production_policy",
+      "description": "OPEC agreed a production target range of 32.5 to 33.0 million barrels per day.",
+      "geography": "Algeria / OPEC producers",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2016-09-28",
+        "precision": "day",
+        "timezone": "Africa/Algiers"
+      },
+      "first_public": {
+        "at": null,
+        "date": "2016-09-28",
+        "evidence_id": "opec-2016-algiers-source-1",
+        "precision": "day",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "opec-2016-algiers-source-1",
+          "locator": "170th Extraordinary OPEC Conference",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2016-09-28",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "OPEC",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "65af42e2ec94d36ce62b0b970f6c0de1b5db104aacad2fe48108201dda1c251b",
+          "stable_reference": "170th Extraordinary OPEC Conference",
+          "summary": "OPEC agreed a production target range of 32.5 to 33.0 million barrels per day.",
+          "url": "https://www.opec.org/pr-detail/495-28-sep-2016.html"
+        }
+      ],
+      "features": {
+        "mechanism": "production_target",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2016-09-28",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "opec-2016-vienna",
+      "title": "OPEC agrees the Vienna production target",
+      "category": "production_policy",
+      "description": "OPEC adopted a 32.5 million barrel-per-day target effective January 2017.",
+      "geography": "Austria / OPEC producers",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2016-11-30",
+        "precision": "day",
+        "timezone": "Europe/Vienna"
+      },
+      "first_public": {
+        "at": null,
+        "date": "2016-11-30",
+        "evidence_id": "opec-2016-vienna-source-1",
+        "precision": "day",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "opec-2016-vienna-source-1",
+          "locator": "171st OPEC Conference",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2016-11-30",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "OPEC",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "62ba5be0e0f108dba4126a7cc12e6df745a5ff64420dc5eb48a38591d5868e58",
+          "stable_reference": "171st OPEC Conference",
+          "summary": "OPEC adopted a 32.5 million barrel-per-day target effective January 2017.",
+          "url": "https://www.opec.org/pr-detail/458-30-nov-2016.html"
+        }
+      ],
+      "features": {
+        "mechanism": "production_target",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2016-11-30",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "opec-2016-cooperation",
+      "title": "OPEC and non-OPEC producers agree cooperation",
+      "category": "production_policy",
+      "description": "OPEC and non-OPEC participants agreed a framework for coordinated production adjustments.",
+      "geography": "Austria / participating producers",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2016-12-10",
+        "precision": "day",
+        "timezone": "Europe/Vienna"
+      },
+      "first_public": {
+        "at": null,
+        "date": "2016-12-10",
+        "evidence_id": "opec-2016-cooperation-source-1",
+        "precision": "day",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "opec-2016-cooperation-source-1",
+          "locator": "OPEC and non-OPEC Ministerial Meeting, 10 December 2016",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2016-12-10",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "OPEC",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "6490ce732e29b6dd6459865ed5427ce641c10c0e7ba007998d56b23397b04156",
+          "stable_reference": "OPEC and non-OPEC Ministerial Meeting, 10 December 2016",
+          "summary": "OPEC and non-OPEC participants agreed a framework for coordinated production adjustments.",
+          "url": "https://www.opec.org/pr-detail/457-10-dec-2016.html"
+        }
+      ],
+      "features": {
+        "mechanism": "producer_cooperation",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2016-12-10",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "harvey-2017-texas",
+      "title": "Harvey landfall on the Texas coast",
+      "category": "weather",
+      "description": "Contemporaneous NHC bulletin reports landfall in a region exposed to oil production, refining or fuel distribution.",
+      "geography": "US Texas / Gulf of Mexico",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": true,
+        "at": "2017-08-25T22:00:00-05:00",
+        "date": "2017-08-25",
+        "precision": "minute",
+        "timezone": "America/Chicago"
+      },
+      "first_public": {
+        "at": "2017-08-25T22:00:00-05:00",
+        "date": "2017-08-25",
+        "evidence_id": "harvey-2017-texas-source-1",
+        "precision": "minute",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": "America/Chicago"
+      },
+      "evidence": [
+        {
+          "archive_url": "https://www.nhc.noaa.gov/archive/2017/al09/al092017.public.023.shtml",
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "harvey-2017-texas-source-1",
+          "locator": "AL092017 advisory 23, 1000 PM CDT 25 August 2017",
+          "published": {
+            "approximate": false,
+            "at": "2017-08-25T22:00:00-05:00",
+            "date": "2017-08-25",
+            "precision": "minute",
+            "timezone": "America/Chicago"
+          },
+          "publisher": "NOAA National Hurricane Center",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "778c4faa5e01ebe7268a8d39f1cb5bd1e1a7091199abe135e3557394a047fd21",
+          "stable_reference": "AL092017 advisory 23, 1000 PM CDT 25 August 2017",
+          "summary": "The dated bulletin reports the named landfall and provides its printed local issuance time.",
+          "url": "https://www.nhc.noaa.gov/archive/2017/al09/al092017.public.023.shtml"
+        }
+      ],
+      "features": {
+        "mechanism": "landfall",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2017-08-26",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "us-2018-jcpoa",
+      "title": "US announces withdrawal from the JCPOA",
+      "category": "sanctions",
+      "description": "The US President announced withdrawal from the nuclear agreement and reinstatement of nuclear-related sanctions.",
+      "geography": "US / Iran",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2018-05-08",
+        "precision": "day",
+        "timezone": "America/New_York"
+      },
+      "first_public": {
+        "at": null,
+        "date": "2018-05-08",
+        "evidence_id": "us-2018-jcpoa-source-1",
+        "precision": "day",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-joint-comprehensive-plan-action/",
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "us-2018-jcpoa-source-1",
+          "locator": "White House remarks issued 8 May 2018; speech starts 2:13 PM EDT",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2018-05-08",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "Archived White House",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "b1e7505ba83c2f5631784e961aa5658e8e4dc89acf20cece85f63215d08e06c8",
+          "stable_reference": "White House remarks issued 8 May 2018; speech starts 2:13 PM EDT",
+          "summary": "The archived transcript records the withdrawal announcement and the planned reinstatement of sanctions.",
+          "url": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-joint-comprehensive-plan-action/"
+        }
+      ],
+      "features": {
+        "mechanism": "sanctions_restriction",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2018-05-08",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "us-2018-iran-reimposition",
+      "title": "US reimposes remaining Iran nuclear-related sanctions",
+      "category": "sanctions",
+      "description": "The US Treasury announced reimposition of remaining nuclear-related sanctions, including energy and shipping measures.",
+      "geography": "US / Iran",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2018-11-05",
+        "precision": "day",
+        "timezone": "America/New_York"
+      },
+      "first_public": {
+        "at": null,
+        "date": "2018-11-05",
+        "evidence_id": "us-2018-iran-reimposition-source-1",
+        "precision": "day",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "us-2018-iran-reimposition-source-1",
+          "locator": "Treasury sm541, 5 November 2018",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2018-11-05",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "US Department of the Treasury",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "cedf5f7d303b5cbfba974cec0a4a68c171d11af259b795355ca654a3c41cb21f",
+          "stable_reference": "Treasury sm541, 5 November 2018",
+          "summary": "Treasury announced reimposition of remaining sanctions and new designations.",
+          "url": "https://home.treasury.gov/news/press-releases/sm541"
+        }
+      ],
+      "features": {
+        "mechanism": "sanctions_restriction",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2018-11-05",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "saudi-2019-abqaiq",
+      "title": "Attacks damage Abqaiq and Khurais facilities",
+      "category": "conflict",
+      "description": "Attacks damaged the Abqaiq oil processing facility and Khurais oil field.",
+      "geography": "Saudi Arabia / Eastern Province",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2019-09-14",
+        "precision": "day",
+        "timezone": "Asia/Riyadh"
+      },
+      "first_public": {
+        "at": null,
+        "date": null,
+        "evidence_id": null,
+        "precision": "unknown",
+        "status": "not_established",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "saudi-2019-abqaiq-source-1",
+          "locator": "Today in Energy article 41413, 23 September 2019",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2019-09-23",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "US Energy Information Administration",
+          "quality": "official_retrospective",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "3f81ca0db94bcc411b38410193f5163474ced21e003b9e2b9d87ac4226bf2d7a",
+          "stable_reference": "Today in Energy article 41413, 23 September 2019",
+          "summary": "EIA reports that attacks damaged Abqaiq and Khurais on 14 September.",
+          "url": "https://www.eia.gov/TodayinEnergy/detail.php?id=41413"
+        }
+      ],
+      "features": {
+        "mechanism": "physical_attack",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2019-09-23",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "who-2020-pandemic",
+      "title": "WHO characterizes COVID-19 as a pandemic",
+      "category": "demand_shock",
+      "description": "WHO characterized COVID-19 as a pandemic during its public media briefing.",
+      "geography": "Global",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2020-03-11",
+        "precision": "day",
+        "timezone": "Europe/Zurich"
+      },
+      "first_public": {
+        "at": null,
+        "date": "2020-03-11",
+        "evidence_id": "who-2020-pandemic-source-1",
+        "precision": "day",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "who-2020-pandemic-source-1",
+          "locator": "WHO Director-General media briefing, 11 March 2020",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2020-03-11",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "World Health Organization",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "1f119226f72296191768e05944bbb8bbe193fd2dcd211a4d93fbb2d7cbf25cc1",
+          "stable_reference": "WHO Director-General media briefing, 11 March 2020",
+          "summary": "The dated briefing characterizes COVID-19 as a pandemic.",
+          "url": "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020"
+        }
+      ],
+      "features": {
+        "mechanism": "pandemic_declaration",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2020-03-11",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "opec-2020-april",
+      "title": "OPEC+ agrees the April 2020 output adjustment",
+      "category": "production_policy",
+      "description": "Participants agreed an initial 9.7 million barrel-per-day production adjustment from May.",
+      "geography": "Global / participating producers",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2020-04-12",
+        "precision": "day",
+        "timezone": null
+      },
+      "first_public": {
+        "at": null,
+        "date": "2020-04-12",
+        "evidence_id": "opec-2020-april-source-1",
+        "precision": "day",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "opec-2020-april-source-1",
+          "locator": "10th Extraordinary OPEC and non-OPEC Ministerial Meeting",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2020-04-12",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "OPEC",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "bbcd7a89b517bcf579541fdf9beb17c38d11e6f35f2c78539c9d548ef1b4c067",
+          "stable_reference": "10th Extraordinary OPEC and non-OPEC Ministerial Meeting",
+          "summary": "Participants agreed an initial 9.7 million barrel-per-day production adjustment from May.",
+          "url": "https://www.opec.org/pr-detail/310-12-apr-2020.html"
+        }
+      ],
+      "features": {
+        "mechanism": "output_cut",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2020-04-12",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "opec-2020-june",
+      "title": "OPEC+ extends the first adjustment phase",
+      "category": "production_policy",
+      "description": "Participants agreed to extend the first production-adjustment phase by one month.",
+      "geography": "Global / participating producers",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2020-06-06",
+        "precision": "day",
+        "timezone": null
+      },
+      "first_public": {
+        "at": null,
+        "date": "2020-06-06",
+        "evidence_id": "opec-2020-june-source-1",
+        "precision": "day",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "opec-2020-june-source-1",
+          "locator": "11th OPEC and non-OPEC Ministerial Meeting",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2020-06-06",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "OPEC",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "b4edf33f2bccbc0797e873d46baeba89edbe8bae72340973f83d299dd9b25b4c",
+          "stable_reference": "11th OPEC and non-OPEC Ministerial Meeting",
+          "summary": "Participants agreed to extend the first production-adjustment phase by one month.",
+          "url": "https://www.opec.org/pr-detail/306-06-jun-2020.html"
+        }
+      ],
+      "features": {
+        "mechanism": "output_cut",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2020-06-06",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "laura-2020-louisiana",
+      "title": "Laura landfall near Cameron",
+      "category": "weather",
+      "description": "Contemporaneous NHC bulletin reports landfall in a region exposed to oil production, refining or fuel distribution.",
+      "geography": "US Louisiana / Gulf of Mexico",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": true,
+        "at": "2020-08-27T01:00:00-05:00",
+        "date": "2020-08-27",
+        "precision": "minute",
+        "timezone": "America/Chicago"
+      },
+      "first_public": {
+        "at": "2020-08-27T01:00:00-05:00",
+        "date": "2020-08-27",
+        "evidence_id": "laura-2020-louisiana-source-1",
+        "precision": "minute",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": "America/Chicago"
+      },
+      "evidence": [
+        {
+          "archive_url": "https://www.nhc.noaa.gov/archive/2020/al13/al132020.public_a.029.shtml",
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "laura-2020-louisiana-source-1",
+          "locator": "AL132020 intermediate advisory 29A, 100 AM CDT 27 August 2020",
+          "published": {
+            "approximate": false,
+            "at": "2020-08-27T01:00:00-05:00",
+            "date": "2020-08-27",
+            "precision": "minute",
+            "timezone": "America/Chicago"
+          },
+          "publisher": "NOAA National Hurricane Center",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "04d74ff8508a78f18582504f390c1686d8c4b21409599dc5e086189b5bb326ad",
+          "stable_reference": "AL132020 intermediate advisory 29A, 100 AM CDT 27 August 2020",
+          "summary": "The dated bulletin reports the named landfall and provides its printed local issuance time.",
+          "url": "https://www.nhc.noaa.gov/archive/2020/al13/al132020.public_a.029.shtml"
+        }
+      ],
+      "features": {
+        "mechanism": "landfall",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2020-08-27",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "opec-2021-july",
+      "title": "OPEC+ agrees monthly production increases",
+      "category": "production_policy",
+      "description": "Participants agreed monthly 0.4 million barrel-per-day increases beginning August 2021.",
+      "geography": "Global / participating producers",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2021-07-18",
+        "precision": "day",
+        "timezone": null
+      },
+      "first_public": {
+        "at": null,
+        "date": "2021-07-18",
+        "evidence_id": "opec-2021-july-source-1",
+        "precision": "day",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "opec-2021-july-source-1",
+          "locator": "19th OPEC and non-OPEC Ministerial Meeting",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2021-07-18",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "OPEC",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "b5a82f0599376aaa8f7ddd9377ef2150853e44467ac07a06ed1d4941abf2f50a",
+          "stable_reference": "19th OPEC and non-OPEC Ministerial Meeting",
+          "summary": "Participants agreed monthly 0.4 million barrel-per-day increases beginning August 2021.",
+          "url": "https://www.opec.org/pr-detail/209-18-jul-2021.html"
+        }
+      ],
+      "features": {
+        "mechanism": "output_increase",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2021-07-18",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "ida-2021-louisiana",
+      "title": "Ida landfall near Port Fourchon",
+      "category": "weather",
+      "description": "Contemporaneous NHC bulletin reports landfall in a region exposed to oil production, refining or fuel distribution.",
+      "geography": "US Louisiana / Gulf of Mexico",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": true,
+        "at": "2021-08-29T11:55:00-05:00",
+        "date": "2021-08-29",
+        "precision": "minute",
+        "timezone": "America/Chicago"
+      },
+      "first_public": {
+        "at": "2021-08-29T11:55:00-05:00",
+        "date": "2021-08-29",
+        "evidence_id": "ida-2021-louisiana-source-1",
+        "precision": "minute",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": "America/Chicago"
+      },
+      "evidence": [
+        {
+          "archive_url": "https://www.nhc.noaa.gov/archive/2021/al09/al092021.update.08291653.shtml",
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "ida-2021-louisiana-source-1",
+          "locator": "AL092021 tropical cyclone update, 1155 AM CDT 29 August 2021",
+          "published": {
+            "approximate": false,
+            "at": "2021-08-29T11:55:00-05:00",
+            "date": "2021-08-29",
+            "precision": "minute",
+            "timezone": "America/Chicago"
+          },
+          "publisher": "NOAA National Hurricane Center",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "324a5f894ed7ef61dc787b947d58421af5be856e5f756962b1f0d549e8e7393b",
+          "stable_reference": "AL092021 tropical cyclone update, 1155 AM CDT 29 August 2021",
+          "summary": "The dated bulletin reports the named landfall and provides its printed local issuance time.",
+          "url": "https://www.nhc.noaa.gov/archive/2021/al09/al092021.update.08291653.shtml"
+        }
+      ],
+      "features": {
+        "mechanism": "landfall",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2021-08-29",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "russia-2022-invasion",
+      "title": "Russia launches a full-scale invasion of Ukraine",
+      "category": "conflict",
+      "description": "Russian forces began large-scale military operations across Ukraine.",
+      "geography": "Ukraine / Russia / Black Sea",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2022-02-24",
+        "precision": "day",
+        "timezone": "Europe/Kyiv"
+      },
+      "first_public": {
+        "at": null,
+        "date": null,
+        "evidence_id": null,
+        "precision": "unknown",
+        "status": "not_established",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "russia-2022-invasion-source-1",
+          "locator": "UN Secretary-General statement on Ukraine, 24 February 2022",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2022-02-24",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "United Nations",
+          "quality": "official_report",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "9ff94d482bb5bad74e9f959eb2c9924995469d256810c73cd135eaddeb69e2ee",
+          "stable_reference": "UN Secretary-General statement on Ukraine, 24 February 2022",
+          "summary": "The Secretary-General described Russian military operations inside Ukraine on 24 February.",
+          "url": "https://ukraine.un.org/en/173250-statement-secretary-general-%E2%80%93-ukraine"
+        }
+      ],
+      "features": {
+        "mechanism": "armed_conflict",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2022-02-24",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "iea-2022-emergency-release",
+      "title": "IEA members announce an emergency stock release",
+      "category": "strategic_stocks",
+      "description": "IEA members agreed an initial coordinated release of 60 million barrels from emergency stocks.",
+      "geography": "IEA members / global oil market",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2022-03-01",
+        "precision": "day",
+        "timezone": null
+      },
+      "first_public": {
+        "at": null,
+        "date": "2022-03-01",
+        "evidence_id": "iea-2022-emergency-release-source-1",
+        "precision": "day",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "iea-2022-emergency-release-source-1",
+          "locator": "DOE statement, 1 March 2022",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2022-03-01",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "US Department of Energy",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "67315bb62ea302b5b508907de122b8707db36147187b4349a0ef03146620c4d2",
+          "stable_reference": "DOE statement, 1 March 2022",
+          "summary": "The Secretary of Energy announced a collective initial 60 million barrel stock release.",
+          "url": "https://www.energy.gov/articles/us-and-30-countries-commit-release-60-million-barrels-oil-strategic-reserves-stabilize"
+        }
+      ],
+      "features": {
+        "mechanism": "stock_release",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2022-03-01",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "eu-2022-oil-embargo",
+      "title": "EU adopts sixth sanctions package including Russian oil restrictions",
+      "category": "sanctions",
+      "description": "The Council adopted a package prohibiting Russian oil purchases with phase-out periods and exceptions.",
+      "geography": "EU / Russia",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2022-06-03",
+        "precision": "day",
+        "timezone": "Europe/Brussels"
+      },
+      "first_public": {
+        "at": null,
+        "date": "2022-06-03",
+        "evidence_id": "eu-2022-oil-embargo-source-1",
+        "precision": "day",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "eu-2022-oil-embargo-source-1",
+          "locator": "Council press release 515/22, 3 June 2022",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2022-06-03",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "Council of the European Union",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "dc018ea0c354794cb3524f4e8805523e22f360863f1f2348911336a84aa2d81f",
+          "stable_reference": "Council press release 515/22, 3 June 2022",
+          "summary": "The adopted package includes Russian crude and petroleum import restrictions with transitional periods.",
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2022/06/03/russia-s-aggression-against-ukraine-eu-adopts-sixth-package-of-sanctions/"
+        }
+      ],
+      "features": {
+        "mechanism": "sanctions_restriction",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2022-06-03",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "opec-2022-october",
+      "title": "OPEC+ agrees a lower required production level",
+      "category": "production_policy",
+      "description": "Participants agreed a two million barrel-per-day reduction from required levels, starting November.",
+      "geography": "Austria / participating producers",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2022-10-05",
+        "precision": "day",
+        "timezone": "Europe/Vienna"
+      },
+      "first_public": {
+        "at": null,
+        "date": "2022-10-05",
+        "evidence_id": "opec-2022-october-source-1",
+        "precision": "day",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "opec-2022-october-source-1",
+          "locator": "33rd OPEC and non-OPEC Ministerial Meeting",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2022-10-05",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "OPEC",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "f994062809bc040539fcc84f544d6f3330c81f988e3304d078e250f525f0af47",
+          "stable_reference": "33rd OPEC and non-OPEC Ministerial Meeting",
+          "summary": "Participants agreed a two million barrel-per-day reduction from required levels, starting November.",
+          "url": "https://www.opec.org/pr-detail/73-05-oct-2022.html"
+        }
+      ],
+      "features": {
+        "mechanism": "output_cut",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2022-10-05",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "g7-2022-oil-cap",
+      "title": "Coalition announces a Russian crude price cap",
+      "category": "sanctions",
+      "description": "The coalition announced a USD 60-per-barrel cap for services supporting seaborne Russian crude trade.",
+      "geography": "G7 / EU / Australia / Russia",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2022-12-02",
+        "precision": "day",
+        "timezone": "Europe/London"
+      },
+      "first_public": {
+        "at": null,
+        "date": "2022-12-02",
+        "evidence_id": "g7-2022-oil-cap-source-1",
+        "precision": "day",
+        "status": "earliest_located_not_exhaustive",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": null,
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "g7-2022-oil-cap-source-1",
+          "locator": "HM Treasury news story, published 2 December 2022",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2022-12-02",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "HM Treasury",
+          "quality": "primary_release",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "0ed563e16ad6e0fa6917acad693a4f52dd0d53da55fcf0f960f7df0c3fa1ba15",
+          "stable_reference": "HM Treasury news story, published 2 December 2022",
+          "summary": "The coalition set a USD 60 cap and stated enforcement would begin on 5 December.",
+          "url": "https://www.gov.uk/government/news/uk-and-allies-announce-price-cap-of-60-on-russian-oil"
+        }
+      ],
+      "features": {
+        "mechanism": "price_cap",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2022-12-02",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    },
+    {
+      "id": "israel-2023-october",
+      "title": "Hamas-led attacks on Israel",
+      "category": "conflict",
+      "description": "Hamas-led attacks struck Israeli towns, marking a major escalation in the conflict.",
+      "geography": "Israel / Gaza / Middle East",
+      "affected_commodities": [
+        "brent",
+        "wti"
+      ],
+      "occurred": {
+        "approximate": false,
+        "at": null,
+        "date": "2023-10-07",
+        "precision": "day",
+        "timezone": "Asia/Jerusalem"
+      },
+      "first_public": {
+        "at": null,
+        "date": null,
+        "evidence_id": null,
+        "precision": "unknown",
+        "status": "not_established",
+        "timezone": null
+      },
+      "evidence": [
+        {
+          "archive_url": "https://unsco.unmissions.org/sites/default/files/statement_attributable_to_the_spokesperson_of_the_sg_on_the_situation_in_the_middle_east_-_7_oct_2023.pdf",
+          "checked_on": "2026-10-27",
+          "evidence_kind": "curated_fact_card_not_full_page",
+          "id": "israel-2023-october-source-1",
+          "locator": "UN Secretary-General spokesperson statement, 7 October 2023, New York",
+          "published": {
+            "approximate": false,
+            "at": null,
+            "date": "2023-10-07",
+            "precision": "day",
+            "timezone": null
+          },
+          "publisher": "United Nations",
+          "quality": "official_report",
+          "reuse_note": "Bibliographic facts and a short paraphrase only; linked publisher retains rights to source material.",
+          "sha256": "37b757afc7c31089f915474e6d07cac1394b5048d1cc9ad0410398599495cd61",
+          "stable_reference": "UN Secretary-General spokesperson statement, 7 October 2023, New York",
+          "summary": "The statement condemns attacks against Israeli towns on the morning of 7 October.",
+          "url": "https://unsco.unmissions.org/sites/default/files/statement_attributable_to_the_spokesperson_of_the_sg_on_the_situation_in_the_middle_east_-_7_oct_2023.pdf"
+        }
+      ],
+      "features": {
+        "mechanism": "armed_conflict",
+        "severity": null,
+        "basis": "Manual classification from this record's title, description and evidence; severity is not recorded on a comparable scale."
+      },
+      "reactions": {
+        "anchor": "2023-10-07",
+        "markets": {
+          "brent": [],
+          "wti": []
+        }
+      }
+    }
+  ],
+  "note": "Public event summaries/citation facts from existing research. No price series or measured returns are included. Not a forecast."
+}
