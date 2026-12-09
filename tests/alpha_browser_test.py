@@ -11,6 +11,13 @@ from signal_ratings.demo import screen_fixture
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 
+def navigate(page,screen):
+    page.locator(f'[data-route="{screen}"]').click()
+    # Hash navigation dispatches asynchronously; inspect the completed UI,
+    # never the previous screen immediately after the click command returns.
+    expect(page.locator(f'[data-screen="{screen}"]')).to_be_visible()
+    expect(page.locator(f'[data-route="{screen}"]')).to_have_attribute('aria-current','page')
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--browser',choices=['chromium','webkit'],default='chromium');args=p.parse_args()
     (ROOT/'work').mkdir(exist_ok=True)
@@ -39,13 +46,13 @@ def main():
                         assert page.locator('a.mr-btn-primary').evaluate('(a)=>getComputedStyle(a).color!==getComputedStyle(a).backgroundColor')
                         if name=='ipad':page.screenshot(path=str(output/f'home-ipad-{theme}.png'),full_page=True)
                     page.locator('#watch-mode').click();assert 'No operational live feed' in page.locator('#watches').inner_text();page.locator('#training-mode').click()
-                    page.locator('[data-route="discovery"]').click();expect(page.locator('[data-screen="discovery"]')).to_be_visible()
+                    navigate(page,'discovery');expect(page.locator('[data-screen="discovery"]')).to_be_visible()
                     assert page.locator('#matches li').count()>0;page.locator('#matches summary').first.click()
                     assert 'Occurred:' in page.locator('#matches').inner_text();assert 'public information:' in page.locator('#matches').inner_text()
                     assert page.locator('#matches a').first.get_attribute('href').startswith('https://')
                     assert 'unavailable' in page.locator('#matches').inner_text()
-                    page.locator('[data-route="home"]').click();expect(page.locator('#scenario')).to_be_visible();page.select_option('#scenario','cut')
-                    page.locator('[data-route="discovery"]').click();expect(page.locator('#match-scope')).to_contain_text('output cut')
+                    navigate(page,'home');expect(page.locator('#scenario')).to_be_visible();page.select_option('#scenario','cut')
+                    navigate(page,'discovery');expect(page.locator('#match-scope')).to_contain_text('output cut')
                     page.select_option('#market','NVDA');assert 'Possible' in page.locator('#patterns').inner_text()
                     page.locator('#patterns summary').first.click();assert 'Unsuccessful' in page.locator('#patterns').inner_text()
                     assert 'forecast probability' in page.locator('#patterns').inner_text()
@@ -58,7 +65,7 @@ def main():
                     assert 'PRIVATE_TEST_MARKER' not in page.evaluate('JSON.stringify(localStorage)')
                     page.locator('#private-file').set_input_files(bad);expect(page.locator('#pattern-empty')).to_be_visible();page.locator('#clear-report').click()
                     assert 'SYNTHETIC' in page.locator('#report-scope').inner_text()
-                    page.locator('[data-route="portfolio"]').click();assert '£50.00' in page.locator('#balances').inner_text()
+                    navigate(page,'portfolio');assert '£50.00' in page.locator('#balances').inner_text()
                     assert page.locator('#practice-buy').is_disabled();assert '2024-01-03' not in page.locator('#price-table').inner_text()
                     page.check('#manual-consent');page.locator('#practice-buy').click();page.locator('#confirm-dialog button[value="cancel"]').click()
                     assert '£50.00' in page.locator('#balances .mr-figure').first.inner_text()
@@ -70,7 +77,7 @@ def main():
                     for _ in range(3):page.locator('#practice-next').click()
                     assert 'Quote missing' in page.locator('#practice-day').inner_text();assert page.locator('#practice-buy').is_disabled()
                     assert 'Unavailable' in page.locator('#balances').inner_text()
-                    page.locator('[data-route="results"]').click();assert '£0.05' in page.locator('#paper-results').inner_text()
+                    navigate(page,'results');assert '£0.05' in page.locator('#paper-results').inner_text()
                     assert page.locator('#journal-empty').is_visible()
                     page.clock.install(time=datetime.datetime(2026,12,8,12,0,tzinfo=datetime.timezone.utc))
                     page.locator('#capture-panel summary').click();f=page.locator('#capture-form')
@@ -87,14 +94,14 @@ def main():
                     page.locator('#observations summary').first.click();assert '-10.00%' in page.locator('#observations').inner_text()
                     assert 'unverified' in page.locator('#observations').inner_text()
                     saved=page.evaluate("localStorage.getItem('market-ripple-alpha1-observations-v1')");assert json.loads(saved)['entries'][0]==before
-                    page.locator('[data-route="portfolio"]').click();page.get_by_text('Practice backup and reset',exact=True).click();page.locator('#reset-practice').click();page.locator('#confirm-dialog button[value="confirm"]').click()
+                    navigate(page,'portfolio');page.get_by_text('Practice backup and reset',exact=True).click();page.locator('#reset-practice').click();page.locator('#confirm-dialog button[value="confirm"]').click()
                     expect(page.locator('#balances .mr-figure').first).to_have_text('£50.00');assert page.evaluate("localStorage.getItem('market-ripple-alpha1-observations-v1')")==saved
                     assert page.evaluate("localStorage.getItem('existing-paper-account')")=='unchanged'
                     # Portrait/landscape and full navigation remain contained.
                     for width,height in [(375,812),(812,375),(768,1024),(1024,768),(1440,1000)]:
                         page.set_viewport_size({'width':width,'height':height})
                         for screen in ['home','discovery','portfolio','results']:
-                            page.locator(f'[data-route="{screen}"]').click();expect(page.locator(f'[data-screen="{screen}"]')).to_be_visible()
+                            navigate(page,screen)
                             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(name,width,screen)
                     assert not errors,errors
                     assert all(method=='GET' and url.startswith(origin+'/') for method,url in requests),requests
@@ -102,13 +109,13 @@ def main():
                 # Failures preserve saved text and stop mutation, no silent reset.
                 context=browser.new_context();context.add_init_script("localStorage.setItem('market-ripple-alpha1-paper-v1','{broken');localStorage.setItem('market-ripple-alpha1-observations-v1','{broken');")
                 page=context.new_page();page.goto(origin+'/alpha/#portfolio',wait_until='networkidle');assert page.locator('#practice-blocked').is_visible();assert page.locator('#practice-buy').is_disabled()
-                page.locator('[data-route="results"]').click();assert page.locator('#journal-blocked').is_visible();assert page.locator('#capture-form button').is_disabled()
+                navigate(page,'results');assert page.locator('#journal-blocked').is_visible();assert page.locator('#capture-form button').is_disabled()
                 assert page.evaluate("localStorage.getItem('market-ripple-alpha1-paper-v1')")=='{broken';context.close()
                 # Empty/failing data and Safari storage denial remain usable.
                 context=browser.new_context();context.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('denied')}})")
                 page=context.new_page();page.route('**/history.json',lambda route:route.fulfill(status=500,body='unavailable'));page.route('**/policy.json',lambda route:route.fulfill(status=500,body='unavailable'))
                 page.goto(origin+'/alpha/#discovery',wait_until='networkidle');assert page.locator('#storage-warning').is_visible();assert page.locator('#match-empty').is_visible();assert page.locator('#pattern-empty').is_visible()
-                page.locator('[data-route="portfolio"]').click();page.check('#manual-consent');page.locator('#practice-buy').click();page.locator('#confirm-dialog button[value="confirm"]').click();expect(page.locator('#balances .mr-figure').first).to_have_text('£45.00')
+                navigate(page,'portfolio');page.check('#manual-consent');page.locator('#practice-buy').click();page.locator('#confirm-dialog button[value="confirm"]').click();expect(page.locator('#balances .mr-figure').first).to_have_text('£45.00')
                 context.close();browser.close()
         finally:server.shutdown();server.server_close()
     print('PASS: '+args.browser+' ALPHA public bundle, navigation, themes, layouts, consent/balances/missing quotes/reset, frozen journal/later loss, private-import isolation, no uploads, corrupt backups and storage denial. Physical devices untested.')
