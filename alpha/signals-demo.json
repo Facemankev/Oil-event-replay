@@ -1,0 +1,870 @@
+{
+  "schema_version": 1,
+  "kind": "PRIVATE_SIGNAL1_SCREEN",
+  "synthetic": true,
+  "as_of": "2026-11-19",
+  "source_rows": 120,
+  "all_history_previously_examined": true,
+  "source_profile": "SYNTHETIC TEST CONTROLS, not actual prices.",
+  "cards": [
+    {
+      "id": "NVDA:spike:UP:5",
+      "instrument": "NVDA",
+      "pattern": "spike",
+      "title": "A SYNTHETIC price pattern",
+      "direction": "UP",
+      "horizon": 5,
+      "as_of": "2026-11-19",
+      "validation_id": null,
+      "costs": {
+        "zero": {
+          "attempts": 20,
+          "complete": 18,
+          "missing": 2,
+          "coverage": "0.9",
+          "distinct_years": 5,
+          "later_complete": 8,
+          "control_pairs": 15,
+          "mean_return_percent": "4",
+          "median_return_percent": "3",
+          "mean_net_gbp": "0.2",
+          "median_net_gbp": "0.1",
+          "later_mean_return_percent": "3",
+          "later_median_return_percent": "2",
+          "median_paired_difference_gbp": "0.1",
+          "median_SPY_excess_pp": "2",
+          "median_net_SPY_excess_gbp": "0.1",
+          "worst_directional_return_percent": "-6",
+          "successful": 12,
+          "unsuccessful": 6,
+          "unchanged": 0,
+          "historical_success_percent": "66.6667",
+          "historical_failure_percent": "33.3333",
+          "success_definition": "SYNTHETIC observed direction, not forecast probability or net profit.",
+          "minimum_return_percent": "-6",
+          "maximum_return_percent": "12",
+          "mean_SPY_excess_pp": "2.5",
+          "net_winning": 11,
+          "net_losing": 7,
+          "mean_estimated_friction_gbp": "0.03",
+          "allocation_gbp": "5",
+          "cost_assumptions": {
+            "fee_gbp_per_leg": "0.01",
+            "spread_bps": "10",
+            "slippage_bps_per_leg": "5"
+          }
+        },
+        "declared": {
+          "attempts": 20,
+          "complete": 18,
+          "missing": 2,
+          "coverage": "0.9",
+          "distinct_years": 5,
+          "later_complete": 8,
+          "control_pairs": 15,
+          "mean_return_percent": "4",
+          "median_return_percent": "3",
+          "mean_net_gbp": "0.2",
+          "median_net_gbp": "0.1",
+          "later_mean_return_percent": "3",
+          "later_median_return_percent": "2",
+          "median_paired_difference_gbp": "0.1",
+          "median_SPY_excess_pp": "2",
+          "median_net_SPY_excess_gbp": "0.1",
+          "worst_directional_return_percent": "-6",
+          "successful": 12,
+          "unsuccessful": 6,
+          "unchanged": 0,
+          "historical_success_percent": "66.6667",
+          "historical_failure_percent": "33.3333",
+          "success_definition": "SYNTHETIC observed direction, not forecast probability or net profit.",
+          "minimum_return_percent": "-6",
+          "maximum_return_percent": "12",
+          "mean_SPY_excess_pp": "2.5",
+          "net_winning": 11,
+          "net_losing": 7,
+          "mean_estimated_friction_gbp": "0.03",
+          "allocation_gbp": "5",
+          "cost_assumptions": {
+            "fee_gbp_per_leg": "0.01",
+            "spread_bps": "10",
+            "slippage_bps_per_leg": "5"
+          }
+        },
+        "stressed": {
+          "attempts": 20,
+          "complete": 18,
+          "missing": 2,
+          "coverage": "0.9",
+          "distinct_years": 5,
+          "later_complete": 8,
+          "control_pairs": 15,
+          "mean_return_percent": "4",
+          "median_return_percent": "3",
+          "mean_net_gbp": "0.2",
+          "median_net_gbp": "0.1",
+          "later_mean_return_percent": "3",
+          "later_median_return_percent": "2",
+          "median_paired_difference_gbp": "0.1",
+          "median_SPY_excess_pp": "2",
+          "median_net_SPY_excess_gbp": "0.1",
+          "worst_directional_return_percent": "-6",
+          "successful": 12,
+          "unsuccessful": 6,
+          "unchanged": 0,
+          "historical_success_percent": "66.6667",
+          "historical_failure_percent": "33.3333",
+          "success_definition": "SYNTHETIC observed direction, not forecast probability or net profit.",
+          "minimum_return_percent": "-6",
+          "maximum_return_percent": "12",
+          "mean_SPY_excess_pp": "2.5",
+          "net_winning": 11,
+          "net_losing": 7,
+          "mean_estimated_friction_gbp": "0.03",
+          "allocation_gbp": "5",
+          "cost_assumptions": {
+            "fee_gbp_per_leg": "0.01",
+            "spread_bps": "10",
+            "slippage_bps_per_leg": "5"
+          }
+        },
+        "small_account_flat_fee": {
+          "attempts": 20,
+          "complete": 18,
+          "missing": 2,
+          "coverage": "0.9",
+          "distinct_years": 5,
+          "later_complete": 8,
+          "control_pairs": 15,
+          "mean_return_percent": "4",
+          "median_return_percent": "3",
+          "mean_net_gbp": "-2",
+          "median_net_gbp": "-2",
+          "later_mean_return_percent": "3",
+          "later_median_return_percent": "2",
+          "median_paired_difference_gbp": "0.1",
+          "median_SPY_excess_pp": "2",
+          "median_net_SPY_excess_gbp": "0.1",
+          "worst_directional_return_percent": "-6",
+          "successful": 12,
+          "unsuccessful": 6,
+          "unchanged": 0,
+          "historical_success_percent": "66.6667",
+          "historical_failure_percent": "33.3333",
+          "success_definition": "SYNTHETIC observed direction, not forecast probability or net profit.",
+          "minimum_return_percent": "-6",
+          "maximum_return_percent": "12",
+          "mean_SPY_excess_pp": "2.5",
+          "net_winning": 11,
+          "net_losing": 7,
+          "mean_estimated_friction_gbp": "0.03",
+          "allocation_gbp": "5",
+          "cost_assumptions": {
+            "fee_gbp_per_leg": "0.01",
+            "spread_bps": "10",
+            "slippage_bps_per_leg": "5"
+          }
+        }
+      },
+      "example_ids": [
+        "positive",
+        "negative"
+      ],
+      "full_matured_examples": 20,
+      "example_selection": "SYNTHETIC chronological positive and negative controls.",
+      "ratings": {
+        "zero": {
+          "rating": "POSSIBLE",
+          "direction": "UP",
+          "horizon": 5,
+          "reasons": [
+            "A fixed historical hypothesis has supporting, exploratory results."
+          ],
+          "independently_validated": false,
+          "historical_success_is_forecast_probability": false,
+          "current_signal": false,
+          "execution_action": "No Action",
+          "confirmation": [
+            "Verify adjusted prices, original availability and realistic instrument costs.",
+            "Find timely, corroborated company or market evidence for a genuinely new event.",
+            "Use permitted, verified data to lock a new paper prediction before its outcome and validate independent episodes."
+          ],
+          "downside_scope": null,
+          "label": "Exploratory historical pattern"
+        },
+        "declared": {
+          "rating": "POSSIBLE",
+          "direction": "UP",
+          "horizon": 5,
+          "reasons": [
+            "A fixed historical hypothesis has supporting, exploratory results."
+          ],
+          "independently_validated": false,
+          "historical_success_is_forecast_probability": false,
+          "current_signal": false,
+          "execution_action": "No Action",
+          "confirmation": [
+            "Verify adjusted prices, original availability and realistic instrument costs.",
+            "Find timely, corroborated company or market evidence for a genuinely new event.",
+            "Use permitted, verified data to lock a new paper prediction before its outcome and validate independent episodes."
+          ],
+          "downside_scope": null,
+          "label": "Exploratory historical pattern"
+        },
+        "stressed": {
+          "rating": "POSSIBLE",
+          "direction": "UP",
+          "horizon": 5,
+          "reasons": [
+            "A fixed historical hypothesis has supporting, exploratory results."
+          ],
+          "independently_validated": false,
+          "historical_success_is_forecast_probability": false,
+          "current_signal": false,
+          "execution_action": "No Action",
+          "confirmation": [
+            "Verify adjusted prices, original availability and realistic instrument costs.",
+            "Find timely, corroborated company or market evidence for a genuinely new event.",
+            "Use permitted, verified data to lock a new paper prediction before its outcome and validate independent episodes."
+          ],
+          "downside_scope": null,
+          "label": "Exploratory historical pattern"
+        },
+        "small_account_flat_fee": {
+          "rating": "NO ACTION",
+          "direction": null,
+          "horizon": null,
+          "reasons": [
+            "Average performance after these costs conflicts with the hypothesis.",
+            "Typical performance after these costs conflicts with the hypothesis."
+          ],
+          "independently_validated": false,
+          "historical_success_is_forecast_probability": false,
+          "current_signal": false,
+          "execution_action": "No Action",
+          "confirmation": [
+            "Verify adjusted prices, original availability and realistic instrument costs.",
+            "Find timely, corroborated company or market evidence for a genuinely new event.",
+            "Use permitted, verified data to lock a new paper prediction before its outcome and validate independent episodes."
+          ],
+          "downside_scope": null,
+          "label": "Insufficient or conflicting historical evidence"
+        }
+      }
+    },
+    {
+      "id": "MRNA:spike:DOWN:5",
+      "instrument": "MRNA",
+      "pattern": "spike",
+      "title": "A SYNTHETIC price pattern",
+      "direction": "DOWN",
+      "horizon": 5,
+      "as_of": "2026-11-19",
+      "validation_id": null,
+      "costs": {
+        "zero": {
+          "attempts": 20,
+          "complete": 18,
+          "missing": 2,
+          "coverage": "0.9",
+          "distinct_years": 5,
+          "later_complete": 8,
+          "control_pairs": 15,
+          "mean_return_percent": "-4.0",
+          "median_return_percent": "-3.0",
+          "mean_net_gbp": "-0.2",
+          "median_net_gbp": "-0.1",
+          "later_mean_return_percent": "-3.0",
+          "later_median_return_percent": "-2.0",
+          "median_paired_difference_gbp": "-0.1",
+          "median_SPY_excess_pp": "-2.0",
+          "median_net_SPY_excess_gbp": "-0.1",
+          "worst_directional_return_percent": "-6",
+          "successful": 12,
+          "unsuccessful": 6,
+          "unchanged": 0,
+          "historical_success_percent": "66.6667",
+          "historical_failure_percent": "33.3333",
+          "success_definition": "SYNTHETIC observed direction, not forecast probability or net profit.",
+          "minimum_return_percent": "-6",
+          "maximum_return_percent": "12",
+          "mean_SPY_excess_pp": "2.5",
+          "net_winning": 11,
+          "net_losing": 7,
+          "mean_estimated_friction_gbp": "0.03",
+          "allocation_gbp": "5",
+          "cost_assumptions": {
+            "fee_gbp_per_leg": "0.01",
+            "spread_bps": "10",
+            "slippage_bps_per_leg": "5"
+          }
+        },
+        "declared": {
+          "attempts": 20,
+          "complete": 18,
+          "missing": 2,
+          "coverage": "0.9",
+          "distinct_years": 5,
+          "later_complete": 8,
+          "control_pairs": 15,
+          "mean_return_percent": "-4.0",
+          "median_return_percent": "-3.0",
+          "mean_net_gbp": "-0.2",
+          "median_net_gbp": "-0.1",
+          "later_mean_return_percent": "-3.0",
+          "later_median_return_percent": "-2.0",
+          "median_paired_difference_gbp": "-0.1",
+          "median_SPY_excess_pp": "-2.0",
+          "median_net_SPY_excess_gbp": "-0.1",
+          "worst_directional_return_percent": "-6",
+          "successful": 12,
+          "unsuccessful": 6,
+          "unchanged": 0,
+          "historical_success_percent": "66.6667",
+          "historical_failure_percent": "33.3333",
+          "success_definition": "SYNTHETIC observed direction, not forecast probability or net profit.",
+          "minimum_return_percent": "-6",
+          "maximum_return_percent": "12",
+          "mean_SPY_excess_pp": "2.5",
+          "net_winning": 11,
+          "net_losing": 7,
+          "mean_estimated_friction_gbp": "0.03",
+          "allocation_gbp": "5",
+          "cost_assumptions": {
+            "fee_gbp_per_leg": "0.01",
+            "spread_bps": "10",
+            "slippage_bps_per_leg": "5"
+          }
+        },
+        "stressed": {
+          "attempts": 20,
+          "complete": 18,
+          "missing": 2,
+          "coverage": "0.9",
+          "distinct_years": 5,
+          "later_complete": 8,
+          "control_pairs": 15,
+          "mean_return_percent": "-4.0",
+          "median_return_percent": "-3.0",
+          "mean_net_gbp": "-0.2",
+          "median_net_gbp": "-0.1",
+          "later_mean_return_percent": "-3.0",
+          "later_median_return_percent": "-2.0",
+          "median_paired_difference_gbp": "-0.1",
+          "median_SPY_excess_pp": "-2.0",
+          "median_net_SPY_excess_gbp": "-0.1",
+          "worst_directional_return_percent": "-6",
+          "successful": 12,
+          "unsuccessful": 6,
+          "unchanged": 0,
+          "historical_success_percent": "66.6667",
+          "historical_failure_percent": "33.3333",
+          "success_definition": "SYNTHETIC observed direction, not forecast probability or net profit.",
+          "minimum_return_percent": "-6",
+          "maximum_return_percent": "12",
+          "mean_SPY_excess_pp": "2.5",
+          "net_winning": 11,
+          "net_losing": 7,
+          "mean_estimated_friction_gbp": "0.03",
+          "allocation_gbp": "5",
+          "cost_assumptions": {
+            "fee_gbp_per_leg": "0.01",
+            "spread_bps": "10",
+            "slippage_bps_per_leg": "5"
+          }
+        },
+        "small_account_flat_fee": {
+          "attempts": 20,
+          "complete": 18,
+          "missing": 2,
+          "coverage": "0.9",
+          "distinct_years": 5,
+          "later_complete": 8,
+          "control_pairs": 15,
+          "mean_return_percent": "-4.0",
+          "median_return_percent": "-3.0",
+          "mean_net_gbp": "-2",
+          "median_net_gbp": "-2",
+          "later_mean_return_percent": "-3.0",
+          "later_median_return_percent": "-2.0",
+          "median_paired_difference_gbp": "-0.1",
+          "median_SPY_excess_pp": "-2.0",
+          "median_net_SPY_excess_gbp": "-0.1",
+          "worst_directional_return_percent": "-6",
+          "successful": 12,
+          "unsuccessful": 6,
+          "unchanged": 0,
+          "historical_success_percent": "66.6667",
+          "historical_failure_percent": "33.3333",
+          "success_definition": "SYNTHETIC observed direction, not forecast probability or net profit.",
+          "minimum_return_percent": "-6",
+          "maximum_return_percent": "12",
+          "mean_SPY_excess_pp": "2.5",
+          "net_winning": 11,
+          "net_losing": 7,
+          "mean_estimated_friction_gbp": "0.03",
+          "allocation_gbp": "5",
+          "cost_assumptions": {
+            "fee_gbp_per_leg": "0.01",
+            "spread_bps": "10",
+            "slippage_bps_per_leg": "5"
+          }
+        }
+      },
+      "example_ids": [
+        "positive",
+        "negative"
+      ],
+      "full_matured_examples": 20,
+      "example_selection": "SYNTHETIC chronological positive and negative controls.",
+      "ratings": {
+        "zero": {
+          "rating": "POSSIBLE",
+          "direction": "DOWN",
+          "horizon": 5,
+          "reasons": [
+            "A fixed historical hypothesis has supporting, exploratory results."
+          ],
+          "independently_validated": false,
+          "historical_success_is_forecast_probability": false,
+          "current_signal": false,
+          "execution_action": "No Action",
+          "confirmation": [
+            "Verify adjusted prices, original availability and realistic instrument costs.",
+            "Find timely, corroborated company or market evidence for a genuinely new event.",
+            "Use permitted, verified data to lock a new paper prediction before its outcome and validate independent episodes."
+          ],
+          "downside_scope": "DOWN means watch for downside risk; no short-profit or short-order model.",
+          "label": "Exploratory historical pattern"
+        },
+        "declared": {
+          "rating": "POSSIBLE",
+          "direction": "DOWN",
+          "horizon": 5,
+          "reasons": [
+            "A fixed historical hypothesis has supporting, exploratory results."
+          ],
+          "independently_validated": false,
+          "historical_success_is_forecast_probability": false,
+          "current_signal": false,
+          "execution_action": "No Action",
+          "confirmation": [
+            "Verify adjusted prices, original availability and realistic instrument costs.",
+            "Find timely, corroborated company or market evidence for a genuinely new event.",
+            "Use permitted, verified data to lock a new paper prediction before its outcome and validate independent episodes."
+          ],
+          "downside_scope": "DOWN means watch for downside risk; no short-profit or short-order model.",
+          "label": "Exploratory historical pattern"
+        },
+        "stressed": {
+          "rating": "POSSIBLE",
+          "direction": "DOWN",
+          "horizon": 5,
+          "reasons": [
+            "A fixed historical hypothesis has supporting, exploratory results."
+          ],
+          "independently_validated": false,
+          "historical_success_is_forecast_probability": false,
+          "current_signal": false,
+          "execution_action": "No Action",
+          "confirmation": [
+            "Verify adjusted prices, original availability and realistic instrument costs.",
+            "Find timely, corroborated company or market evidence for a genuinely new event.",
+            "Use permitted, verified data to lock a new paper prediction before its outcome and validate independent episodes."
+          ],
+          "downside_scope": "DOWN means watch for downside risk; no short-profit or short-order model.",
+          "label": "Exploratory historical pattern"
+        },
+        "small_account_flat_fee": {
+          "rating": "POSSIBLE",
+          "direction": "DOWN",
+          "horizon": 5,
+          "reasons": [
+            "A fixed historical hypothesis has supporting, exploratory results."
+          ],
+          "independently_validated": false,
+          "historical_success_is_forecast_probability": false,
+          "current_signal": false,
+          "execution_action": "No Action",
+          "confirmation": [
+            "Verify adjusted prices, original availability and realistic instrument costs.",
+            "Find timely, corroborated company or market evidence for a genuinely new event.",
+            "Use permitted, verified data to lock a new paper prediction before its outcome and validate independent episodes."
+          ],
+          "downside_scope": "DOWN means watch for downside risk; no short-profit or short-order model.",
+          "label": "Exploratory historical pattern"
+        }
+      }
+    },
+    {
+      "id": "AMD:spike:UP:5",
+      "instrument": "AMD",
+      "pattern": "spike",
+      "title": "A SYNTHETIC price pattern",
+      "direction": "UP",
+      "horizon": 5,
+      "as_of": "2026-11-19",
+      "validation_id": null,
+      "costs": {
+        "zero": {
+          "attempts": 20,
+          "complete": 18,
+          "missing": 2,
+          "coverage": "0.9",
+          "distinct_years": 5,
+          "later_complete": 8,
+          "control_pairs": 2,
+          "mean_return_percent": "4",
+          "median_return_percent": "3",
+          "mean_net_gbp": "0.2",
+          "median_net_gbp": "0.1",
+          "later_mean_return_percent": "3",
+          "later_median_return_percent": "2",
+          "median_paired_difference_gbp": "0.1",
+          "median_SPY_excess_pp": "2",
+          "median_net_SPY_excess_gbp": "0.1",
+          "worst_directional_return_percent": "-6",
+          "successful": 12,
+          "unsuccessful": 6,
+          "unchanged": 0,
+          "historical_success_percent": "66.6667",
+          "historical_failure_percent": "33.3333",
+          "success_definition": "SYNTHETIC observed direction, not forecast probability or net profit.",
+          "minimum_return_percent": "-6",
+          "maximum_return_percent": "12",
+          "mean_SPY_excess_pp": "2.5",
+          "net_winning": 11,
+          "net_losing": 7,
+          "mean_estimated_friction_gbp": "0.03",
+          "allocation_gbp": "5",
+          "cost_assumptions": {
+            "fee_gbp_per_leg": "0.01",
+            "spread_bps": "10",
+            "slippage_bps_per_leg": "5"
+          }
+        },
+        "declared": {
+          "attempts": 20,
+          "complete": 18,
+          "missing": 2,
+          "coverage": "0.9",
+          "distinct_years": 5,
+          "later_complete": 8,
+          "control_pairs": 2,
+          "mean_return_percent": "4",
+          "median_return_percent": "3",
+          "mean_net_gbp": "0.2",
+          "median_net_gbp": "0.1",
+          "later_mean_return_percent": "3",
+          "later_median_return_percent": "2",
+          "median_paired_difference_gbp": "0.1",
+          "median_SPY_excess_pp": "2",
+          "median_net_SPY_excess_gbp": "0.1",
+          "worst_directional_return_percent": "-6",
+          "successful": 12,
+          "unsuccessful": 6,
+          "unchanged": 0,
+          "historical_success_percent": "66.6667",
+          "historical_failure_percent": "33.3333",
+          "success_definition": "SYNTHETIC observed direction, not forecast probability or net profit.",
+          "minimum_return_percent": "-6",
+          "maximum_return_percent": "12",
+          "mean_SPY_excess_pp": "2.5",
+          "net_winning": 11,
+          "net_losing": 7,
+          "mean_estimated_friction_gbp": "0.03",
+          "allocation_gbp": "5",
+          "cost_assumptions": {
+            "fee_gbp_per_leg": "0.01",
+            "spread_bps": "10",
+            "slippage_bps_per_leg": "5"
+          }
+        },
+        "stressed": {
+          "attempts": 20,
+          "complete": 18,
+          "missing": 2,
+          "coverage": "0.9",
+          "distinct_years": 5,
+          "later_complete": 8,
+          "control_pairs": 2,
+          "mean_return_percent": "4",
+          "median_return_percent": "3",
+          "mean_net_gbp": "0.2",
+          "median_net_gbp": "0.1",
+          "later_mean_return_percent": "3",
+          "later_median_return_percent": "2",
+          "median_paired_difference_gbp": "0.1",
+          "median_SPY_excess_pp": "2",
+          "median_net_SPY_excess_gbp": "0.1",
+          "worst_directional_return_percent": "-6",
+          "successful": 12,
+          "unsuccessful": 6,
+          "unchanged": 0,
+          "historical_success_percent": "66.6667",
+          "historical_failure_percent": "33.3333",
+          "success_definition": "SYNTHETIC observed direction, not forecast probability or net profit.",
+          "minimum_return_percent": "-6",
+          "maximum_return_percent": "12",
+          "mean_SPY_excess_pp": "2.5",
+          "net_winning": 11,
+          "net_losing": 7,
+          "mean_estimated_friction_gbp": "0.03",
+          "allocation_gbp": "5",
+          "cost_assumptions": {
+            "fee_gbp_per_leg": "0.01",
+            "spread_bps": "10",
+            "slippage_bps_per_leg": "5"
+          }
+        },
+        "small_account_flat_fee": {
+          "attempts": 20,
+          "complete": 18,
+          "missing": 2,
+          "coverage": "0.9",
+          "distinct_years": 5,
+          "later_complete": 8,
+          "control_pairs": 2,
+          "mean_return_percent": "4",
+          "median_return_percent": "3",
+          "mean_net_gbp": "-2",
+          "median_net_gbp": "-2",
+          "later_mean_return_percent": "3",
+          "later_median_return_percent": "2",
+          "median_paired_difference_gbp": "0.1",
+          "median_SPY_excess_pp": "2",
+          "median_net_SPY_excess_gbp": "0.1",
+          "worst_directional_return_percent": "-6",
+          "successful": 12,
+          "unsuccessful": 6,
+          "unchanged": 0,
+          "historical_success_percent": "66.6667",
+          "historical_failure_percent": "33.3333",
+          "success_definition": "SYNTHETIC observed direction, not forecast probability or net profit.",
+          "minimum_return_percent": "-6",
+          "maximum_return_percent": "12",
+          "mean_SPY_excess_pp": "2.5",
+          "net_winning": 11,
+          "net_losing": 7,
+          "mean_estimated_friction_gbp": "0.03",
+          "allocation_gbp": "5",
+          "cost_assumptions": {
+            "fee_gbp_per_leg": "0.01",
+            "spread_bps": "10",
+            "slippage_bps_per_leg": "5"
+          }
+        }
+      },
+      "example_ids": [
+        "positive",
+        "negative"
+      ],
+      "full_matured_examples": 20,
+      "example_selection": "SYNTHETIC chronological positive and negative controls.",
+      "ratings": {
+        "zero": {
+          "rating": "NO ACTION",
+          "direction": null,
+          "horizon": null,
+          "reasons": [
+            "Too few comparable periods without an unusual price/volume signal."
+          ],
+          "independently_validated": false,
+          "historical_success_is_forecast_probability": false,
+          "current_signal": false,
+          "execution_action": "No Action",
+          "confirmation": [
+            "Verify adjusted prices, original availability and realistic instrument costs.",
+            "Find timely, corroborated company or market evidence for a genuinely new event.",
+            "Use permitted, verified data to lock a new paper prediction before its outcome and validate independent episodes."
+          ],
+          "downside_scope": null,
+          "label": "Insufficient or conflicting historical evidence"
+        },
+        "declared": {
+          "rating": "NO ACTION",
+          "direction": null,
+          "horizon": null,
+          "reasons": [
+            "Too few comparable periods without an unusual price/volume signal."
+          ],
+          "independently_validated": false,
+          "historical_success_is_forecast_probability": false,
+          "current_signal": false,
+          "execution_action": "No Action",
+          "confirmation": [
+            "Verify adjusted prices, original availability and realistic instrument costs.",
+            "Find timely, corroborated company or market evidence for a genuinely new event.",
+            "Use permitted, verified data to lock a new paper prediction before its outcome and validate independent episodes."
+          ],
+          "downside_scope": null,
+          "label": "Insufficient or conflicting historical evidence"
+        },
+        "stressed": {
+          "rating": "NO ACTION",
+          "direction": null,
+          "horizon": null,
+          "reasons": [
+            "Too few comparable periods without an unusual price/volume signal."
+          ],
+          "independently_validated": false,
+          "historical_success_is_forecast_probability": false,
+          "current_signal": false,
+          "execution_action": "No Action",
+          "confirmation": [
+            "Verify adjusted prices, original availability and realistic instrument costs.",
+            "Find timely, corroborated company or market evidence for a genuinely new event.",
+            "Use permitted, verified data to lock a new paper prediction before its outcome and validate independent episodes."
+          ],
+          "downside_scope": null,
+          "label": "Insufficient or conflicting historical evidence"
+        },
+        "small_account_flat_fee": {
+          "rating": "NO ACTION",
+          "direction": null,
+          "horizon": null,
+          "reasons": [
+            "Too few comparable periods without an unusual price/volume signal.",
+            "Average performance after these costs conflicts with the hypothesis.",
+            "Typical performance after these costs conflicts with the hypothesis."
+          ],
+          "independently_validated": false,
+          "historical_success_is_forecast_probability": false,
+          "current_signal": false,
+          "execution_action": "No Action",
+          "confirmation": [
+            "Verify adjusted prices, original availability and realistic instrument costs.",
+            "Find timely, corroborated company or market evidence for a genuinely new event.",
+            "Use permitted, verified data to lock a new paper prediction before its outcome and validate independent episodes."
+          ],
+          "downside_scope": null,
+          "label": "Insufficient or conflicting historical evidence"
+        }
+      }
+    }
+  ],
+  "examples": {
+    "positive": {
+      "instrument": "SYNTHETIC",
+      "date": "2024-01-02",
+      "maturity_day": "2024-01-10",
+      "change_percent": "4",
+      "SPY_excess_pp": "4",
+      "costs": {
+        "zero": {
+          "status": "simulated_reference_path",
+          "reason": "SYNTHETIC",
+          "net_pnl_gbp": "0.1",
+          "entry_date": "2024-01-03",
+          "exit_date": "2024-01-10"
+        },
+        "declared": {
+          "status": "simulated_reference_path",
+          "reason": "SYNTHETIC",
+          "net_pnl_gbp": "0.1",
+          "entry_date": "2024-01-03",
+          "exit_date": "2024-01-10"
+        },
+        "stressed": {
+          "status": "simulated_reference_path",
+          "reason": "SYNTHETIC",
+          "net_pnl_gbp": "0.1",
+          "entry_date": "2024-01-03",
+          "exit_date": "2024-01-10"
+        },
+        "small_account_flat_fee": {
+          "status": "simulated_reference_path",
+          "reason": "SYNTHETIC",
+          "net_pnl_gbp": "0.1",
+          "entry_date": "2024-01-03",
+          "exit_date": "2024-01-10"
+        }
+      },
+      "catalyst": {
+        "category": "unexplained",
+        "explanation": "SYNTHETIC evidence control.",
+        "weakness": "No actual catalyst is asserted.",
+        "sources": [
+          "fixture"
+        ],
+        "retrospective_only": true
+      }
+    },
+    "negative": {
+      "instrument": "SYNTHETIC",
+      "date": "2024-01-02",
+      "maturity_day": "2024-01-10",
+      "change_percent": "-6",
+      "SPY_excess_pp": "-6",
+      "costs": {
+        "zero": {
+          "status": "simulated_reference_path",
+          "reason": "SYNTHETIC",
+          "net_pnl_gbp": "-0.3",
+          "entry_date": "2024-01-03",
+          "exit_date": "2024-01-10"
+        },
+        "declared": {
+          "status": "simulated_reference_path",
+          "reason": "SYNTHETIC",
+          "net_pnl_gbp": "-0.3",
+          "entry_date": "2024-01-03",
+          "exit_date": "2024-01-10"
+        },
+        "stressed": {
+          "status": "simulated_reference_path",
+          "reason": "SYNTHETIC",
+          "net_pnl_gbp": "-0.3",
+          "entry_date": "2024-01-03",
+          "exit_date": "2024-01-10"
+        },
+        "small_account_flat_fee": {
+          "status": "simulated_reference_path",
+          "reason": "SYNTHETIC",
+          "net_pnl_gbp": "-0.3",
+          "entry_date": "2024-01-03",
+          "exit_date": "2024-01-10"
+        }
+      },
+      "catalyst": {
+        "category": "unexplained",
+        "explanation": "SYNTHETIC evidence control.",
+        "weakness": "No actual catalyst is asserted.",
+        "sources": [
+          "fixture"
+        ],
+        "retrospective_only": true
+      }
+    }
+  },
+  "sources": {
+    "fixture": {
+      "id": "fixture",
+      "url": "https://example.org/synthetic",
+      "title": "SYNTHETIC source",
+      "publisher": "SYNTHETIC fixture",
+      "published_day": "2024-01-02",
+      "published_at": null
+    }
+  },
+  "issuer_controls": [
+    {
+      "instrument": "NVDA",
+      "publication_day": "2024-01-02",
+      "source": {
+        "id": "fixture",
+        "url": "https://example.org/synthetic",
+        "title": "SYNTHETIC source",
+        "publisher": "SYNTHETIC fixture",
+        "published_day": "2024-01-02",
+        "published_at": null
+      }
+    }
+  ],
+  "pending_count": 1,
+  "limitations": [
+    "SYNTHETIC fixture, not actual historical evidence or performance."
+  ],
+  "current_signals": 0,
+  "likely_approved_validation_ids": []
+}
