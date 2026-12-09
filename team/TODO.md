@@ -13,6 +13,8 @@ history).
 
 ## Doing
 
+- [ ] ALPHA-1: [Issue #58](https://github.com/Facemankev/Oil-event-replay/issues/58), integrated Home/Discovery/Portfolio/Results, browser-local private research, existing paper accounting, timestamped observation journal and synthetic iPad preview; branch on #56, all tests, new draft only, no merge — **Dad — Doing** — 2026-12-09
+
 - [ ] SIGNAL-1: [Draft #56](https://github.com/Facemankev/Oil-event-replay/pull/56), on #55: private ranked ratings/three-question dashboard, direction/timeframe, costs/SPY/controls; 360 examined hypotheses, 20 default Possible / zero Likely, no current signal or authorised trade. Independent validation and source gates retained; final checks in PR; no merge — **Dad — Draft review** — 2026-11-19
 
 - [x] EVT-3: Revised [Issue #54](https://github.com/Facemankev/Oil-event-replay/issues/54) first catalogue/replay stage in draft [#55](https://github.com/Facemankev/Oil-event-replay/pull/55), stacked on #53. Private price-first ledger, dated evidence and independent controls implemented; final-head results in PR Checks; no raw publication or merge — **Dad — Draft review** — 2026-11-19
