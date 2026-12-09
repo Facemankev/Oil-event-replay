@@ -6,8 +6,16 @@ paper accounts and Gold × Desk stylesheet are unchanged.
 
 ## Try it
 
-Public preview: deployment and final check results will be recorded here
-after publication. It requires no private dataset or account.
+Public preview: **[Open Alpha 1](https://market-ripple-alpha-one-review.g86hz2pjsh.chatgpt.site/alpha/)**.
+Sites confirms public, active publication; no ChatGPT sign-in or private
+dataset is required. App code and fixtures match the allowlisted bundle
+exercised by the browser tests. This executor’s outbound policy blocked an
+additional anonymous HTTP visit to the deployed hostname; hosted Safari
+behaviour still needs physical-device review. Local and CI browser tests
+exercise the exact static bundle, not a mocked page.
+
+Separate **[draft PR #59](https://github.com/Facemankev/Oil-event-replay/pull/59)**
+targets `dad/signal-1-ratings`, not main. No merge or production-site change.
 
 From the repository root, with Python 3.12+ and Node 22+:
 
@@ -101,6 +109,17 @@ python3 -m ci.run_browser --browser chromium
 python3 -m ci.run_browser --browser webkit
 ```
 
+Local results: **276 Python tests, 134 individual JavaScript tests, and all
+30 offline commands passed**. The required browser catalog contains
+**17 Chromium and 11 WebKit suites**, including ALPHA in both engines.
+[PR #59 Checks](https://github.com/Facemankev/Oil-event-replay/pull/59/checks)
+is the authoritative final-head result and provides fixture-only artifacts.
+The first WebKit run passed all 11; Chromium initially caught a test that
+asserted visibility before the hash-change event. It now waits for the
+actual visible screen; no assertion or required suite was removed.
+Local WebKit installation was blocked by the download-domain policy, so
+real WebKit runs in the existing pinned official Playwright Actions image.
+
 All existing suites remain required. ALPHA adds model/integration tests for
 consent, balances, missing quotes, quote-pinned restore, frozen observations,
 later losses, missing baselines, clock/look-ahead guards, hash changes,
@@ -108,6 +127,12 @@ deployment allowlisting, navigation, source links, both themes, responsive
 layouts, private imports, no uploads, corrupt storage and Safari denial.
 Browser tests exercise the exact sanitized bundle on desktop, iPhone/iPad
 touch profiles, portrait and landscape. They use synthetic imports only.
+
+[Synthetic iPad light screenshot](screenshots/ipad-light.png) and
+[dark screenshot](screenshots/ipad-dark.png), captured from the exact public
+bundle in Chromium touch emulation. Neither contains private imports or
+observations. The canonical Gold × Desk CSS is reused unchanged; system
+font fallbacks avoid third-party font requests.
 
 Physical iPad/iPhone Safari testing is outstanding: open the public URL,
 follow all four tabs, rotate, inspect both themes, practise buy/hold/sale,
