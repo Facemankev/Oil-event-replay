@@ -111,6 +111,8 @@ Status: Done · In progress · Waiting for review · Planned · Blocked
 
 ## 5. Now
 
+- **Dad / ALPHA-2:** Separate draft on ALPHA-1. Simplified Today screen uses dated EIA and Federal Reserve releases, sourced current Brent/WTI snapshot and selected historical examples, prospective three-day watches and manual USD paper entry/close. Owner-only preview; direct EIA fetch failed in test runtime, no unattended news or live equity/FX feed. No validated forecast or automatic orders. Final-head checks in draft; physical iPad review outstanding.
+
 - **Dad / ALPHA-1:** Issue #58 on dad/alpha-1-app, exact #56 base; [draft #59](https://github.com/Facemankev/Oil-event-replay/pull/59) and [public synthetic preview](https://market-ripple-alpha-one-review.g86hz2pjsh.chatgpt.site/alpha/). Four-tab Gold × Desk app reuses research/rating/accounting, keeps private imports local and freezes observations. Final tests in PR Checks; physical iPad/iPhone Safari review next. No live-feed claim or merge. Unpublished cross-market branch remains separate and unavailable.
 
 - **Dad / SIGNAL-1:** Draft #56 on dad/signal-1-ratings, base #55. Fixed registered rules, private three-question historical dashboard, costs/SPY/controls and recurring-catalyst cross-checks implemented; 20 exploratory Possible / zero Likely across 360 overlapping hypotheses. No current signals or execution changes. Local new contracts/browser suite pass; final-head full checks in PR. Genuine independent validation and source evidence remain necessary; no merge.

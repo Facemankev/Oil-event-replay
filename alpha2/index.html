@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://www.eia.gov; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Market Ripple — Today</title>
+<link rel="stylesheet" href="design.css"><link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body class="mr-page">
+<div class="mr-wrap mr-stack">
+<header class="mr-bar mr-glass">
+  <div class="mr-brand"><span class="ripplemark" aria-hidden="true">◉</span> Market Ripple</div>
+  <div class="header-actions"><span class="mode">Paper research</span><button class="mr-btn theme" id="theme" aria-label="Toggle light and dark appearance">Theme</button></div>
+</header>
+<nav class="mr-glass tabs" aria-label="Main navigation">
+  <button class="mr-btn" data-page="today" aria-current="page">Today</button>
+  <button class="mr-btn" data-page="portfolio">My positions <span id="positionCount"></span></button>
+  <button class="mr-btn" data-page="results">Results</button>
+</nav>
+<main id="main" class="mr-stack" tabindex="-1"></main>
+<p id="notice" class="notice" role="status" hidden></p>
+<footer>Paper research only. No broker connection or real orders. Historic examples do not establish future performance. <a href="https://www.eia.gov/about/copyrights_reuse.php" target="_blank" rel="noopener noreferrer">EIA reuse and attribution</a>.</footer>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+</body>
+</html>
