@@ -61,7 +61,7 @@ function movementRow(i){
   const rip=i.cross?evidenceTier(i.cross.stats):null;
   const ripple=rip?(rip.bias?'possible '+(rip.bias==='up'?'rise':'fall'):'direction mixed'):null;
   return '<article class="opportunity movement-row mr-panel mr-glass"><div class="headline-row"><span class="meta">'+esc(d(i.date))+' · Price movement</span>'+ratingBadge(i.stale?'Dated only':i.rating)+'</div>'+
-    '<div class="headline-row move-title"><h2>'+esc(label[i.market])+'</h2><strong class="movement-change '+dir(i.move)+'">'+pct(i.move)+'</strong></div>'+
+    '<div class="headline-row move-title"><h2>'+esc(label[i.market])+'</h2><div class="observed-move"><span class="meta">Recorded change</span><strong class="movement-change '+dir(i.move)+'">'+pct(i.move)+'</strong></div></div>'+
     '<p class="move-summary">'+(i.side==='up'?'Rose':'Fell')+' over '+elapsedPeriod(i)+'</p>'+
     '<div class="suggested"><span class="action-label">Suggested paper action</span><strong>'+esc(movementAction(i))+'</strong></div>'+
     (rip?'<p class="ripple-hint"><strong>Ripple:</strong> '+label[i.cross.market]+' · '+ripple+'</p>':'')+
@@ -89,9 +89,11 @@ function pricePanel(){
   '<details data-detail="price-table"><summary>Show price data</summary><div class="table-wrap"><table><thead><tr><th>Observation</th><th>USD/bbl</th></tr></thead><tbody>'+s.rows.slice(-(windowSize+1)).map(r=>'<tr><td>'+esc(d(r.date))+'</td><td>'+money(r.price)+'</td></tr>').join('')+'</tbody></table></div><p class="subtle">Missing observation days are excluded; no prices are interpolated.</p></details></details>';
 }
 function today(){
+  const open=ledger.trades.filter(t=>!t.exit);
   const due=ledger.trades.filter(t=>!t.exit&&(Date.now()>=t.review||positionMovementRisk(t)));
   return header('Today’s market ripples','Paper research · What happened and what to test next.')+
-  '<section class="inline"><span class="meta" id="feedStatus">'+esc(feedMessage)+'</span>'+btn(fetching?'Checking…':'Check price updates','refresh',fetching?'disabled':'')+'</section>'+
+  '<button class="holdings-shortcut mr-panel mr-glass" data-act="portfolio" aria-label="View holdings"><span><strong>Holdings</strong><span class="meta"> '+open.length+' open · '+money(cash(ledger))+' paper cash</span></span><span class="holdings-view">View holdings</span></button>'+
+  '<section class="inline"><span class="meta" id="feedStatus" role="status">'+esc(feedMessage)+'</span>'+btn(fetching?'Checking…':'Check price updates','refresh',fetching?'disabled':'')+'</section>'+
   (due.length?'<section class="mr-panel mr-glass"><div class="headline-row"><h3>'+due.length+' position'+(due.length===1?'':'s')+' ready to review</h3>'+btn('Review positions','portfolio','',true)+'</div></section>':'')+
   movementPanel()+pricePanel()+
   '<details class="source-note" data-detail="data-note"><summary>About the data</summary><p class="subtle">Prices are delayed spot references, not executable quotes. News is a dated editorial snapshot, not an automated news monitor. Price refresh checks EIA only; missing or blocked updates never become synthetic quotes. Fresh instrument quotes are required for paper entries.</p></details>';
@@ -115,10 +117,10 @@ function watchCard(w){
   (w.outcome?'<p class="'+dir(w.outcome.move)+'">'+pct(w.outcome.move)+' · '+(w.outcome.matched?'Direction matched':'Direction not matched')+' · '+link(w.outcome.source,'Later source')+'</p>':'<p class="meta">Review after '+esc(time(w.review))+'</p>'+btn('Record later quote','outcome','data-id="'+w.id+'" '+(Date.now()>=w.review?'':'disabled'),true)))+'</article>';
 }
 function portfolio(){const open=ledger.trades.filter(t=>!t.exit);
-  return header('My positions','Virtual money only. Track your paper trades and ripple watches.')+
+  return header('Holdings','Your paper positions and ripple watches.')+
    '<div class="summary-tiles"><div class="mr-tile mr-glass"><span class="meta">Virtual cash</span><b>'+money(cash(ledger))+'</b></div><div class="mr-tile mr-glass"><span class="meta">Open positions</span><b>'+open.length+'</b></div><div class="mr-tile mr-glass"><span class="meta">Ripple watches</span><b>'+ledger.watches.filter(w=>!w.outcome).length+'</b></div></div>'+
-   '<section class="mr-panel mr-glass"><h2>Paper positions</h2>'+(open.length?open.map(position).join(''):'<p class="empty">No open positions. Choose a market ripple on Today.</p>'+btn('See today’s ripples','today','',true))+'</section>'+
-   '<section class="mr-panel mr-glass"><h2>Ripple watches</h2>'+(ledger.watches.length?ledger.watches.map(watchCard).join(''):'<p class="empty">No watches yet. Choose a movement or event from Today.</p>')+'</section>';
+   '<section class="mr-panel mr-glass"><h2>Paper positions</h2>'+(open.length?open.map(position).join(''):'<p class="empty">No open positions. Choose a market ripple on Home.</p>'+btn('See opportunities','today','',true))+'</section>'+
+   '<section class="mr-panel mr-glass"><h2>Ripple watches</h2>'+(ledger.watches.length?ledger.watches.map(watchCard).join(''):'<p class="empty">No watches yet. Choose a movement or event from Home.</p>')+'</section>';
 }
 function results(){const done=ledger.trades.filter(t=>t.exit),observed=ledger.watches.filter(w=>w.outcome),total=done.reduce((a,t)=>a+pnl(t),0);
   return header('Results','Real subsequent observations, not retrospective or fictional trades.')+
@@ -150,7 +152,7 @@ function draw(){
   const short=v=>new Date(v+'T12:00:00Z').toLocaleDateString('en-GB',{month:'short',day:'numeric'});
   ctx.fillStyle=muted;ctx.textAlign='left';ctx.fillText(short(rows[0].date),l,b+22);ctx.textAlign='right';ctx.fillText(short(rows.at(-1).date),r,b+22);
 }
-function navigate(p){page=p;render();window.scrollTo({top:0,behavior:'instant'});}
+function navigate(p,{reset=false}={}){page=p;if(reset)document.querySelectorAll('#main details[open]').forEach(x=>x.open=false);$('#notice').hidden=true;render();window.scrollTo({top:0,behavior:'instant'});}
 function localDateTime(){const now=new Date();return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,19);}
 function quoteFields(){return '<div class="form-two"><label>Observed price (USD)<input name="price" type="number" min="0.000001" step="any" required inputmode="decimal"></label><label>Quote time (your local time)<input name="at" type="datetime-local" step="1" value="'+localDateTime()+'" required></label></div><label>Quote source URL<input name="source" type="url" placeholder="https://…" required></label>';}
 function formDialog(type,e){
@@ -174,7 +176,10 @@ function formDialog(type,e){
       if(type==='close')next=close(ledger,e.id,q,f.has('consent'));
       if(type==='baseline')next=bindWatch(ledger,e.id,q);
       if(type==='outcome')next=finishWatch(ledger,e.id,q);
-      save(next);dialog.close();navigate(type==='outcome'||type==='close'?'results':'portfolio');announce(type==='watch'?'Ripple saved. Record a baseline from My positions.':'Saved to your paper journal.');
+      save(next);dialog.close();
+      const transaction=type==='trade'||type==='close';
+      navigate(transaction?'today':type==='outcome'?'results':'portfolio',{reset:transaction});
+      announce(type==='trade'?'Paper entry confirmed. View your holdings.':type==='close'?'Paper exit confirmed. View Results.':type==='watch'?'Ripple saved. Record a baseline from Holdings.':'Saved to your paper journal.');
     }catch(err){dialog.querySelector('.dialog-error').textContent=err.message;}
   });
   dialog.showModal();
@@ -184,7 +189,7 @@ async function refresh(){
   const result=await Promise.allSettled(['BRENT','WTI'].map(m=>refreshMarket(m,series[m])));
   let count=0;result.forEach((r,i)=>{if(r.status==='fulfilled'){series[['BRENT','WTI'][i]]=r.value;count++;}});
   fetching=false;feedMessage=count===2?'EIA pages checked · '+time(Date.now()):count===1?'One EIA source updated; other unavailable. Check price dates.':'Update unavailable · retaining the dated EIA snapshot';
-  render();announce(feedMessage);
+  render();
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;

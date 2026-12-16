@@ -59,3 +59,19 @@ body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:disa
 @media(min-width:851px){.opportunity-grid{align-items:start}}
 
 @media(max-width:400px){.opportunity-controls{grid-template-columns:minmax(0,1fr)}.opportunity-controls .evidence>summary{width:fit-content}.opportunity .movement-change{font-size:1.25rem}}
+
+/* Fast access to the local paper journal, and a labelled past move. */
+.holdings-shortcut{width:100%;text-align:left;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:13px 18px;color:var(--mr-ink);font:inherit;cursor:pointer;border-radius:18px}
+.holdings-shortcut>span:first-child{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.holdings-shortcut strong{font-size:1.06rem}
+.holdings-view{color:var(--mr-accent);font-size:.95rem;font-weight:650}
+.nav-count:not(:empty){display:inline-flex;align-items:center;justify-content:center;min-width:1.3em;padding:1px 5px;border-radius:999px;background:var(--mr-tint);color:var(--mr-accent);font-size:.8em}
+.tabs button[aria-current] .nav-count{background:var(--mr-paper);color:var(--mr-ink)}
+.observed-move{display:grid;gap:3px;text-align:right}
+.observed-move .meta{font-size:.875rem}
+.observed-move .movement-change{display:block}
+#notice{margin:0;padding:12px 18px;font-weight:600}
+@media(max-width:400px){.holdings-shortcut>span:first-child{display:grid;gap:2px}.holdings-shortcut{padding:12px 15px}}
+
+/* Keep the selected tab legible immediately when navigation changes. */
+.tabs button{transition:none}

@@ -55,7 +55,7 @@ includes source, historical comparisons, individual expandable examples,
 and optional price chart. Calendar elapsed time in the summary is calculated
 from the actual observed start and end dates; the evidence states the
 observation intervals used in the comparison. A due review remains above
-opportunities. No changed rules, prices, data storage or execution permissions.
+opportunities. No changed rules, prices, data storage or execution permissions. The displayed movement percentage is labelled Recorded change, separate from the future hypothesis. Home has a Holdings shortcut with open count and virtual available cash. Confirmed paper entries and exits return to Home, collapse evidence, show confirmation, and update Holdings immediately; watch setup remains in Holdings and completed observations in Results.
 
 ## Price-first historical movement ideas
 
