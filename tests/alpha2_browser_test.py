@@ -25,12 +25,14 @@ def main():
                 page.route('https://www.eia.gov/**',lambda route:route.abort())
                 page.goto(f'http://127.0.0.1:{server.server_port}/')
                 expect(page.get_by_role('heading',name='Today’s market ripples')).to_be_visible()
-                expect(page.get_by_role('heading',name='Opportunities')).to_be_visible()
+                expect(page.get_by_role('heading',name='Top opportunities')).to_be_visible()
                 assert page.locator('.opportunities > .opportunity-grid > article').count()==4
                 expect(page.get_by_role('button',name='View holdings')).to_be_visible()
                 expect(page.locator('.holdings-shortcut')).to_contain_text('0 open')
                 expect(page.locator('.movement-row').first.get_by_text('Recorded change',exact=True)).to_be_visible()
                 assert page.get_by_text('48 of 75',exact=True).is_hidden()
+                expect(page.locator('[data-rank="1"]')).to_contain_text('-17.66%')
+                expect(page.locator('[data-rank="1"]')).to_contain_text('47 / 75')
                 assert page.locator('#price-disclosure canvas').is_hidden()
                 assert page.get_by_text('Short-term direction mixed',exact=True).count()==0
                 assert page.locator('.watch-list .movement-row').first.is_hidden()
@@ -95,6 +97,12 @@ def main():
                 expect(page.locator('#notice')).to_contain_text('Paper entry confirmed')
                 expect(page.locator('.holdings-shortcut')).to_contain_text('1 open')
                 expect(page.locator('#positionCount')).to_have_text('1')
+                expect(page.get_by_text('Next review',exact=True)).to_be_visible()
+                with page.expect_download() as dl:
+                    page.get_by_role('button',name='Calendar reminder',exact=True).click()
+                assert dl.value.suggested_filename=='market-ripple-review.ics'
+                assert 'BEGIN:VALARM' in Path(dl.value.path()).read_text()
+                expect(page.locator('#notice')).to_contain_text('Calendar file ready')
                 assert not page.locator('.evidence[open]').count()
                 page.get_by_role('button',name='View holdings').click()
                 expect(page.get_by_role('heading',name='Holdings')).to_be_visible()

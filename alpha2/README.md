@@ -57,6 +57,24 @@ from the actual observed start and end dates; the evidence states the
 observation intervals used in the comparison. A due review remains above
 opportunities. No changed rules, prices, data storage or execution permissions. The displayed movement percentage is labelled Recorded change, separate from the future hypothesis. Home has a Holdings shortcut with open count and virtual available cash. Confirmed paper entries and exits return to Home, collapse evidence, show confirmation, and update Holdings immediately; watch setup remains in Holdings and completed observations in Results.
 
+## Ranking and revisit reminders
+
+Possible price patterns are ordered by the Wilson lower score (z=1.96) of
+historical outcomes exceeding the fixed 0.5% illustrative movement hurdle
+in the suggested direction, with median absolute move and sample size
+as tie breakers. Display the count and denominator, not a predicted chance.
+The existing period agreement gate remains unchanged. This descriptive
+ranking is not validated, probability-calibrated or adjusted for choosing
+among multiple rules or unequal horizons. News events have no comparable
+score and are labelled unranked. Mixed and stale ideas remain optional.
+
+Home lists the next scheduled review and any due paper positions/watches.
+A Calendar reminder button creates a local .ics file at the recorded
+review time with a display alarm; it must be opened and saved by the user
+in their own calendar, whose alert settings determine delivery. No
+background push, notifications permission, server or external upload.
+Only future open positions and baselined watches can export a reminder.
+
 ## Price-first historical movement ideas
 
 The user's goal is ordinary actionable-scale changes as well as major events.
@@ -115,7 +133,7 @@ result or private vendor price archive is included.
 
 ## Tests and deployment
 
-`node --test tests/alpha2.test.mjs` (10 passing local tests); `python tests/test_alpha2_movement.py` (1 passing reproducibility test).
+`node --test tests/alpha2.test.mjs` (12 passing local tests); `python tests/test_alpha2_movement.py` (1 passing reproducibility test).
 `python tests/alpha2_browser_test.py --browser chromium` and
 `--browser webkit` are registered in the existing required CI gate.
 Local cloud browser inspected the Today layout and independently exercised
@@ -125,6 +143,6 @@ run was blocked because the Chromium executable was missing in this executor.
 GitHub CI supplies real engines; physical iPad Safari and final-head
 CI results remain to verify.
 
-The separate owner-only Site includes just the nine files in this directory
+The separate owner-only Site includes just the ten files in this directory
 needed at runtime (HTML, CSS, JS) and no test journals/fixtures, keys or
 restricted market data. The original Alpha 1 preview remains untouched.

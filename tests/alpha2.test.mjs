@@ -102,3 +102,30 @@ test('Custom review intervals and prior journal remain compatible',()=>{
   assert.throws(()=>finishWatch(base,id,q(21,now+5*DAY),now+5*DAY));
   assert.ok(validState(finishWatch(base,id,q(21,now+10*DAY+1000),now+10*DAY+1000)));
 });
+
+import {rankPossible,historicalSupport} from '../alpha2/moves.mjs';
+import {pendingReviews,calendarReminder} from '../alpha2/reminders.mjs';
+test('Ranked ideas favour historical hurdle hits with sample-size adjustment, not move size',()=>{
+  const ideas=movementIdeas(seed,now),ranked=rankPossible(ideas);
+  assert.deepEqual(ranked.map(i=>[i.market,i.lookback]),[['BRENT',30],['BRENT',20],['WTI',20]]);
+  assert.equal(historicalSupport(ranked[0]).hits,47);
+  assert.equal(historicalSupport(ranked[0]).n,75);
+  assert.ok(historicalSupport(ranked[0]).score>historicalSupport(ranked[1]).score);
+  assert.equal(rankPossible(movementIdeas(seed,now+3*DAY)).length,0);
+  assert.equal(rankPossible(ideas.filter(i=>i.rating==='Watch')).length,0);
+});
+test('Calendar review export fixes the stored UTC review date and includes a local alert',()=>{
+  let s=enter(blank(),{...trade,days:10},now);
+  assert.equal(pendingReviews(s).length,1);
+  const r=pendingReviews(s)[0];
+  const ics=calendarReminder(r,now,'https://example.test/');
+  assert.ok(ics.includes('DTSTART:20261225T200000Z\r\n'));
+  assert.ok(ics.includes('TRIGGER:PT0S\r\nACTION:DISPLAY'));
+  assert.ok(ics.includes('URL:https://example.test/'));
+  assert.throws(()=>calendarReminder(r,r.review));
+  assert.equal(pendingReviews(close(s,r.id,q(21,now+1000),true,now+1000)).length,0);
+  s=watch(blank(),events[0].id,'DAL',now,'down',5);
+  assert.equal(pendingReviews(s).length,0);
+  s=bindWatch(s,s.watches[0].id,q(20,now+1000),now+1000);
+  assert.equal(pendingReviews(s)[0].review,now+1000+5*DAY);
+});

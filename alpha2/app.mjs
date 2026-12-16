@@ -1,7 +1,8 @@
 import {seed,events,sources,checked as seedChecked} from './data.mjs';
 import {assessment,blank,cash,change,close,DAY,enter,finishWatch,bindWatch,latest,pnl,validState,watch,reviewDays} from './model.mjs';
 import {refreshMarket} from './feed.mjs';
-import {movementIdeas,describeMovement,historical,evidenceTier} from './moves.mjs';
+import {movementIdeas,describeMovement,historical,evidenceTier,historicalSupport,rankPossible} from './moves.mjs';
+import {pendingReviews,calendarReminder} from './reminders.mjs';
 const $=s=>document.querySelector(s);
 const key='market-ripple-alpha2-v1';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -31,7 +32,7 @@ function card(e){
   const result=eventAssessment(e);
   const active=e.market&&result.rating!=='No action';
   const action=active?'Watch airline shares for weakness':'No paper entry suggested';
-  return '<article class="opportunity mr-panel mr-glass"><div class="headline-row"><span class="meta">'+esc(d(e.date))+' · News</span>'+ratingBadge(result.rating)+'</div><h2>'+esc(e.title)+'</h2>'+
+  return '<article class="opportunity mr-panel mr-glass"><div class="headline-row"><span class="meta">'+esc(d(e.date))+' · News · not ranked</span>'+ratingBadge(result.rating)+'</div><h2>'+esc(e.title)+'</h2>'+
     '<p class="move-summary">'+esc(e.market?'Brent rose 6.48%; EIA reported supply disruptions.':'US rates rose by 0.25 percentage points.')+'</p>'+
     '<div class="suggested"><span class="action-label">Suggested paper action</span><strong>'+esc(action)+'</strong></div>'+
     '<p class="ripple-hint"><strong>Ripple:</strong> '+esc(e.market?'Oil → fuel costs → airlines':'Rates → dollar, gold, growth shares')+'</p>'+
@@ -55,30 +56,33 @@ function elapsedPeriod(i){
   const days=Math.round((Date.parse(i.date)-Date.parse(i.start))/DAY);
   return days>0&&days%7===0?days/7+' week'+(days===7?'':'s'):days+' day'+(days===1?'':'s');
 }
-function movementRow(i){
+function movementRow(i,rank=0){
   const target=i.bias==='up'?'Track rise':i.bias==='down'?'Track fall':'Track movement';
   const stats=i.stats,tendency=stats?.n?stats.up+' up / '+stats.down+' down / '+(stats.n-stats.up-stats.down)+' flat':'No matched data';
+  const support=rank?historicalSupport(i):null;
   const rip=i.cross?evidenceTier(i.cross.stats):null;
   const ripple=rip?(rip.bias?'possible '+(rip.bias==='up'?'rise':'fall'):'direction mixed'):null;
-  return '<article class="opportunity movement-row mr-panel mr-glass"><div class="headline-row"><span class="meta">'+esc(d(i.date))+' · Price movement</span>'+ratingBadge(i.stale?'Dated only':i.rating)+'</div>'+
+  return '<article class="opportunity movement-row mr-panel mr-glass"'+(rank?' data-rank="'+rank+'"':'')+'><div class="headline-row"><span class="meta">'+(rank?'#'+rank+' · ':'')+esc(d(i.date))+' · Price movement</span>'+ratingBadge(i.stale?'Dated only':i.rating)+'</div>'+
     '<div class="headline-row move-title"><h2>'+esc(label[i.market])+'</h2><div class="observed-move"><span class="meta">Recorded change</span><strong class="movement-change '+dir(i.move)+'">'+pct(i.move)+'</strong></div></div>'+
     '<p class="move-summary">'+(i.side==='up'?'Rose':'Fell')+' over '+elapsedPeriod(i)+'</p>'+
     '<div class="suggested"><span class="action-label">Suggested paper action</span><strong>'+esc(movementAction(i))+'</strong></div>'+
+    (support?'<p class="past-hit">Past matches: <strong>'+support.hits+' / '+support.n+'</strong> '+(i.bias==='up'?'rose':'fell')+' over '+support.hurdle+'%</p>':'')+
     (rip?'<p class="ripple-hint"><strong>Ripple:</strong> '+label[i.cross.market]+' · '+ripple+'</p>':'')+
     '<div class="opportunity-controls">'+(!i.stale?(i.bias==='up'?btn('Paper entry','movement-trade','data-movement="'+i.id+'"',true):i.bias==='down'?btn('Review positions','portfolio','',true):btn(target,'movement-watch','data-movement="'+i.id+'"',true)):btn('Recheck prices','refresh'))+
     '<details class="evidence movement-details" data-detail="'+esc(i.id)+'"><summary>Evidence</summary><div class="evidence-body"><p class="movement-result">'+statsLine(stats,i.horizon)+'</p><p class="meta">'+esc(d(i.start))+' – '+esc(d(i.date))+' · '+i.lookback+' observation intervals · threshold '+i.threshold+'%</p><p>'+tendency+'; '+(stats?stats.upBeyond+' rose and '+stats.downBeyond+' fell by more than 0.5%':'size unavailable')+'. The 0.5% hurdle is illustrative, not a broker quote.</p>'+
+    (support?'<p class="meta">Ranking uses the historical share exceeding the 0.5% hurdle in the suggested direction, conservatively adjusted for sample size (Wilson score). Different horizons and overlapping rules are not directly comparable; this is not a forecast probability.</p>':'')+
     (stats?'<div class="table-wrap"><table><thead><tr><th>Period</th><th>Cases</th><th>Median move</th></tr></thead><tbody>'+stats.periods.map(p=>'<tr><td>'+esc(p.period)+'</td><td>'+p.n+'</td><td>'+pct(p.median)+'</td></tr>').join('')+'</tbody></table></div><p class="meta">One observation delayed; same-observation sensitivity: '+pct(stats.noLag.median)+'. These are non-overlapping historical cases, not a validated forecast or trade returns.</p>'+
     '<h3>Recent historical matches</h3><ul class="history-list">'+stats.examples.map((r,j)=>'<li><details data-detail="'+esc(i.id)+'-example-'+j+'"><summary><span>'+esc(d(r.signal))+'</span><span class="'+dir(r.after)+'">'+pct(r.after)+'</span></summary><p>Previous move: '+pct(r.before)+' · '+esc(d(r.start))+' – '+esc(d(r.signal))+'</p><p>Later move: '+pct(r.after)+' · '+esc(d(r.entry))+' – '+esc(d(r.end))+'</p><p>Reference prices: '+money(r.entryPrice)+' to '+money(r.endPrice)+'</p></details></li>').join('')+'</ul><p class="meta">Latest three historical matches, including losses.</p>':'')+
     (i.cross?'<h3>Ripple to '+esc(label[i.cross.market])+'</h3><p>'+statsLine(i.cross.stats,i.horizon)+'. Matched common dates; these benchmarks share oil-market exposure, not proof of causation.</p>':'')+
     '<p class="meta">EIA spot history, 2006–'+historical.through.slice(0,4)+' · '+link(sources[i.market],'Source')+(i.cross?' · '+link(sources[i.cross.market],'Related benchmark'):'')+'</p><div class="actions">'+btn('Price chart','show-chart','data-market="'+i.market+'"')+(!i.stale&&i.bias?btn(target,'movement-watch','data-movement="'+i.id+'"'):'')+'</div></div></details></div></article>';
 }
 function movementPanel(){
-  const ideas=movementIdeas(series),possible=ideas.filter(i=>i.rating==='Possible'&&!i.stale),other=ideas.filter(i=>i.rating!=='Possible'||i.stale);
+  const ideas=movementIdeas(series),possible=rankPossible(ideas),other=ideas.filter(i=>!possible.includes(i));
   const eventPossible=events.filter(e=>eventAssessment(e).rating==='Possible'),eventOther=events.filter(e=>eventAssessment(e).rating!=='Possible');
   const count=possible.length+eventPossible.length;
-  return '<section class="opportunities"><div class="headline-row section-heading"><h2>Opportunities</h2><span class="meta">'+count+' possible</span></div>'+
-    (count?'<div class="opportunity-grid">'+possible.map(movementRow).join('')+eventPossible.map(card).join('')+'</div>':'<p class="empty mr-panel mr-glass">No current directional paper ideas. Check the watch list or refresh prices.</p>')+
-    '<details class="mr-panel mr-glass watch-list" data-detail="watch-list"><summary>Other signals ('+(other.length+eventOther.length)+')</summary><div class="opportunity-grid">'+other.map(movementRow).join('')+eventOther.map(card).join('')+'</div></details></section>';
+  return '<section class="opportunities"><div class="headline-row section-heading"><h2>Top opportunities</h2><span class="meta">'+possible.length+' ranked · '+eventPossible.length+' event watch</span></div>'+
+    (count?'<p class="meta ranking-note">Best historical support first · not forecast odds.</p><div class="opportunity-grid">'+possible.map((i,j)=>movementRow(i,j+1)).join('')+eventPossible.map(card).join('')+'</div>':'<p class="empty mr-panel mr-glass">No current directional paper ideas. Check the watch list or refresh prices.</p>')+
+    '<details class="mr-panel mr-glass watch-list" data-detail="watch-list"><summary>Other signals ('+(other.length+eventOther.length)+')</summary><div class="opportunity-grid">'+other.map(i=>movementRow(i)).join('')+eventOther.map(card).join('')+'</div></details></section>';
 }
 
 function pricePanel(){
@@ -88,6 +92,13 @@ function pricePanel(){
   '<div class="horizons">'+[1,5,10,30].map(n=>'<div class="horizon"><span>'+n+' obs.</span><b class="'+dir(change(s,n))+'">'+pct(change(s,n))+'</b></div>').join('')+'</div><div class="links">'+link(s.source,'Source: EIA · published '+d(s.release))+'<span>Delayed spot reference, not a trading quote.</span></div>'+
   '<details data-detail="price-table"><summary>Show price data</summary><div class="table-wrap"><table><thead><tr><th>Observation</th><th>USD/bbl</th></tr></thead><tbody>'+s.rows.slice(-(windowSize+1)).map(r=>'<tr><td>'+esc(d(r.date))+'</td><td>'+money(r.price)+'</td></tr>').join('')+'</tbody></table></div><p class="subtle">Missing observation days are excluded; no prices are interpolated.</p></details></details>';
 }
+function reminderBtn(id){return btn('Calendar reminder','reminder','data-id="'+esc(id)+'"');}
+function reviewSummary(){
+  const reviews=pendingReviews(ledger),now=Date.now(),due=reviews.filter(r=>r.review<=now),next=reviews.find(r=>r.review>now);
+  const extra=due.filter(r=>r.kind==='watch').length;
+  return (extra?'<section class="mr-panel mr-glass review-strip"><strong>'+extra+' ripple '+(extra===1?'watch':'watches')+' ready to review</strong>'+btn('Review watches','portfolio','',true)+'</section>':'')+
+    (next?'<section class="mr-panel mr-glass review-strip"><div><span class="meta">Next review</span><strong>'+esc(next.title)+' · '+esc(time(next.review))+'</strong></div>'+reminderBtn(next.id)+'</section>':'');
+}
 function today(){
   const open=ledger.trades.filter(t=>!t.exit);
   const due=ledger.trades.filter(t=>!t.exit&&(Date.now()>=t.review||positionMovementRisk(t)));
@@ -95,7 +106,7 @@ function today(){
   '<button class="holdings-shortcut mr-panel mr-glass" data-act="portfolio" aria-label="View holdings"><span><strong>Holdings</strong><span class="meta"> '+open.length+' open · '+money(cash(ledger))+' paper cash</span></span><span class="holdings-view">View holdings</span></button>'+
   '<section class="inline"><span class="meta" id="feedStatus" role="status">'+esc(feedMessage)+'</span>'+btn(fetching?'Checking…':'Check price updates','refresh',fetching?'disabled':'')+'</section>'+
   (due.length?'<section class="mr-panel mr-glass"><div class="headline-row"><h3>'+due.length+' position'+(due.length===1?'':'s')+' ready to review</h3>'+btn('Review positions','portfolio','',true)+'</div></section>':'')+
-  movementPanel()+pricePanel()+
+  reviewSummary()+movementPanel()+pricePanel()+
   '<details class="source-note" data-detail="data-note"><summary>About the data</summary><p class="subtle">Prices are delayed spot references, not executable quotes. News is a dated editorial snapshot, not an automated news monitor. Price refresh checks EIA only; missing or blocked updates never become synthetic quotes. Fresh instrument quotes are required for paper entries.</p></details>';
 }
 function positionMovementRisk(t){
@@ -109,12 +120,12 @@ function position(t){
   '<p>'+esc(eventName(t.event))+'</p><p class="meta">Entry '+money(t.entry.price)+' · '+esc(time(t.entry.at))+' · '+link(t.entry.source,'Quote source')+'</p>'+
   '<p>Allocated '+money(t.amount)+(result===null?' · Current value unknown': ' · Gross result <strong class="'+dir(result)+'">'+(result>=0?'+':'')+money(result)+'</strong>')+'</p>'+
   (t.exit?'<p class="meta">Exit '+money(t.exit.price)+' · '+esc(time(t.exit.at))+' · '+link(t.exit.source,'Quote source')+'</p>':
-  '<div class="review"><strong>'+(downside?'Review possible downside':due?'Review exit now':'Next review: '+esc(d(t.review)))+'</strong><br>'+(downside?'Linked '+label[downside.market]+' reference fell '+Math.abs(downside.move).toFixed(2)+'% over '+downside.lookback+' intervals. Check your instrument and fresh quote.':'Compare a fresh quote with the entry. History includes reversals and continuations.')+' No automatic sell signal.</div>'+btn('Review / close paper trade','close','data-id="'+t.id+'"',true))+'</article>';
+  '<div class="review"><strong>'+(downside?'Review possible downside':due?'Review exit now':'Next review: '+esc(d(t.review)))+'</strong><br>'+(downside?'Linked '+label[downside.market]+' reference fell '+Math.abs(downside.move).toFixed(2)+'% over '+downside.lookback+' intervals. Check your instrument and fresh quote.':'Compare a fresh quote with the entry. History includes reversals and continuations.')+' No automatic sell signal.</div>'+btn('Review / close paper trade','close','data-id="'+t.id+'"',true)+(t.review>Date.now()?reminderBtn(t.id):''))+'</article>';
 }
 function watchCard(w){
   return '<article class="position"><div class="headline-row"><h3>'+esc(w.market)+' · '+esc(w.direction==='up'?'rise':'fall')+' hypothesis</h3><span class="rating">'+(w.outcome?'Observed':!w.baseline?'Needs baseline':Date.now()>=w.review?'Review due':'Watching')+'</span></div><p class="meta">'+esc(eventName(w.event))+' · logged '+esc(time(w.created))+'</p>'+
   (!w.baseline?'<p>Record a new observed quote to start the '+reviewDays(w)+'-day test.</p>'+btn('Record baseline','baseline','data-id="'+w.id+'"',true):'<p>Baseline '+money(w.baseline.price)+' · '+esc(time(w.baseline.at))+' · '+link(w.baseline.source,'Source')+'</p>'+
-  (w.outcome?'<p class="'+dir(w.outcome.move)+'">'+pct(w.outcome.move)+' · '+(w.outcome.matched?'Direction matched':'Direction not matched')+' · '+link(w.outcome.source,'Later source')+'</p>':'<p class="meta">Review after '+esc(time(w.review))+'</p>'+btn('Record later quote','outcome','data-id="'+w.id+'" '+(Date.now()>=w.review?'':'disabled'),true)))+'</article>';
+  (w.outcome?'<p class="'+dir(w.outcome.move)+'">'+pct(w.outcome.move)+' · '+(w.outcome.matched?'Direction matched':'Direction not matched')+' · '+link(w.outcome.source,'Later source')+'</p>':'<p class="meta">Review after '+esc(time(w.review))+'</p>'+btn('Record later quote','outcome','data-id="'+w.id+'" '+(Date.now()>=w.review?'':'disabled'),true)+(w.review>Date.now()?reminderBtn(w.id):'')))+'</article>';
 }
 function portfolio(){const open=ledger.trades.filter(t=>!t.exit);
   return header('Holdings','Your paper positions and ripple watches.')+
@@ -205,6 +216,16 @@ document.addEventListener('click',e=>{
   if(a==='close')formDialog(a,ledger.trades.find(x=>x.id===b.dataset.id));
   if(a==='baseline'||a==='outcome')formDialog(a,ledger.watches.find(x=>x.id===b.dataset.id));
   if(a==='cancel')$('#dialog').close();
+  if(a==='reminder'){
+    try{
+      const item=pendingReviews(ledger).find(x=>x.id===b.dataset.id);
+      const ics=calendarReminder(item,Date.now(),location.protocol==='https:'?location.origin+'/':'');
+      const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');
+      a.href=url;a.download='market-ripple-review.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+      announce('Calendar file ready. Open it in your calendar and save the reminder.');
+      window.scrollTo({top:0,behavior:'instant'});
+    }catch(err){announce(err.message);}
+  }
   if(a==='export'){
     const blob=new Blob([corrupt?raw:JSON.stringify(ledger,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='market-ripple-alpha2-journal.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
   }

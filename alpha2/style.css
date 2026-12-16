@@ -75,3 +75,11 @@ body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:disa
 
 /* Keep the selected tab legible immediately when navigation changes. */
 .tabs button{transition:none}
+
+.ranking-note{margin:-8px 4px 0}
+.past-hit{font-size:.9rem;color:var(--mr-muted)}
+.past-hit strong{color:var(--mr-ink);font-variant-numeric:tabular-nums}
+.review-strip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:13px 18px}
+.review-strip>div{display:grid;gap:4px}
+.position>.mr-btn+.mr-btn{margin-left:8px}
+@media(max-width:400px){.review-strip{padding:12px 15px}.position>.mr-btn+.mr-btn{margin:8px 0 0}}

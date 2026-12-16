@@ -49,3 +49,21 @@ export function describeMovement(id){
   if(!m)return null;
   return {market:m[1],lookback:Number(m[2]),side:m[3],date:m[4]};
 }
+
+// Descriptive ordering only: use the realised hurdle hit count and sample size,
+// with a conservative Wilson lower score. This is NOT a forecast confidence interval.
+export function historicalSupport(i){
+  const stats=i?.stats;
+  if(!i?.bias||!stats||!Number.isInteger(stats.n)||stats.n<=0)return null;
+  const hits=i.bias==='up'?stats.upBeyond:stats.downBeyond;
+  if(!Number.isInteger(hits)||hits<0||hits>stats.n)return null;
+  const n=stats.n,p=hits/n,z=1.96,z2=z*z;
+  const score=(p+z2/(2*n)-z*Math.sqrt(p*(1-p)/n+z2/(4*n*n)))/(1+z2/n);
+  return {hits,n,score,hurdle:historical.cost};
+}
+export function rankPossible(ideas){
+  return ideas.filter(i=>i.rating==='Possible'&&!i.stale&&historicalSupport(i)).slice().sort((a,b)=>
+    historicalSupport(b).score-historicalSupport(a).score||
+    Math.abs(b.stats.median)-Math.abs(a.stats.median)||
+    b.stats.n-a.stats.n||a.id.localeCompare(b.id));
+}
