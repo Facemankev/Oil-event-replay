@@ -45,6 +45,18 @@ root: `python3 -m http.server 8000`, then `http://localhost:8000/alpha2/`.
   JSON file, not a verified timestamp service. No trained/validated prediction
   or learning claim; the journal supplies future observations for later analysis.
 
+## Action-first Today screen
+
+The default view shows directional Possible ideas first: one observed move,
+short paper action and a concise ripple label. The same descriptive evidence
+gates still apply; ambiguous Watch, stale and No action ideas are in an
+optional Other signals disclosure. Evidence remains per opportunity and
+includes source, historical comparisons, individual expandable examples,
+and optional price chart. Calendar elapsed time in the summary is calculated
+from the actual observed start and end dates; the evidence states the
+observation intervals used in the comparison. A due review remains above
+opportunities. No changed rules, prices, data storage or execution permissions.
+
 ## Price-first historical movement ideas
 
 The user's goal is ordinary actionable-scale changes as well as major events.

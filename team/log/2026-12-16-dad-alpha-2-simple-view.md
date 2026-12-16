@@ -1,0 +1,5 @@
+# 2026-12-16 — Dad — ALPHA-2 simple view
+
+Dad asked to bring the earlier simple presentation back: what happened, what to test next, optional evidence. Today now displays Possible opportunity cards with observed calendar timeframe, suggested paper action and short ripple. Mixed, dated and no-action ideas are under Other signals. Historical statistics and individual cases, source links, and the price chart are optional disclosures. Paper entry requires a user-entered fresh quote and explicit paper consent; review reminders remain visible. No change to research rules, data, journal or permissions. EIA reference remains delayed and automatic refresh unavailable in preview.
+
+Checks: 10 Node tests and source reproducibility pass, browser contract updated for collapsed evidence and chart. Cloud browser checked the default layout, evidence, expandable examples, price chart, other signals and paper entry dialog. Physical iPad and full CI remain to verify. Owner-only preview retained; no merge.
