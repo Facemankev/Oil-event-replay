@@ -68,3 +68,37 @@ test('Failed external request leaves previous series unchanged',async()=>{
   await assert.rejects(refreshMarket('BRENT',seed.BRENT,async()=>({ok:false}),now));
   assert.equal(seed.BRENT.rows.at(-1).price,101.36);
 });
+
+import {movementIdeas,historical,evidenceTier,describeMovement} from '../alpha2/moves.mjs';
+test('Reproducible signal evidence includes small moves and mixed directions',()=>{
+  assert.equal(Object.keys(historical.evidence).length,32);
+  const ideas=movementIdeas(seed,now);
+  const find=(m,n)=>ideas.find(x=>x.market===m&&x.lookback===n);
+  assert.equal(find('BRENT',5).move.toFixed(2),'3.13');
+  assert.equal(find('WTI',5).move.toFixed(2),'-2.89');
+  assert.equal(find('WTI',5).rating,'Watch');
+  assert.equal(find('WTI',5).bias,null);
+  assert.equal(find('WTI',5).stats.n,313);
+  assert.equal(find('BRENT',30).bias,'up');
+  assert.equal(find('BRENT',30).rating,'Possible');
+  assert.equal(find('BRENT',30).stats.n,75);
+  assert.equal(find('BRENT',30).stats.up,48);
+  assert.equal(find('BRENT',30).stats.median.toFixed(2),'1.78');
+  assert.equal(find('WTI',20).rating,'Possible');
+  assert.ok(find('BRENT',30).cross);
+  assert.equal(describeMovement(find('BRENT',30).id).side,'down');
+  assert.ok(ideas.every(x=>!x.stale));
+  assert.ok(movementIdeas(seed,now+3*DAY).every(x=>x.stale));
+  assert.ok(ideas.every(x=>x.rating!=='Likely'));
+  assert.deepEqual(evidenceTier(null),{rating:'Watch',bias:null});
+});
+test('Custom review intervals and prior journal remain compatible',()=>{
+  const old=enter(blank(),trade,now);
+  delete old.trades[0].reviewDays;
+  assert.ok(validState(old));
+  const s=watch(old,'movement:BRENT:30:down:2026-12-08','BRENT',now,'up',10);
+  const id=s.watches[0].id,base=bindWatch(s,id,q(20,now+1000),now+1000);
+  assert.ok(validState(base));
+  assert.throws(()=>finishWatch(base,id,q(21,now+5*DAY),now+5*DAY));
+  assert.ok(validState(finishWatch(base,id,q(21,now+10*DAY+1000),now+10*DAY+1000)));
+});

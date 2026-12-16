@@ -31,31 +31,33 @@ export function quote(q,now=Date.now(),after=0){
   if(!q||!Number.isFinite(q.price)||q.price<=0||!goodUrl(q.source)||!Number.isFinite(q.at)||q.at>now||q.at<=after||now-q.at>DAY) throw Error('Use a positive USD quote observed in the last 24 hours, with its HTTPS source and a valid time.');
   return {price:q.price,source:q.source,at:q.at};
 }
-export function watch(s,event,market,now=Date.now(),direction='up'){
+export const reviewDays = w => w.reviewDays ?? 3;
+const validReviewDays = n => [3,5,10,20].includes(n);
+export function watch(s,event,market,now=Date.now(),direction='up',days=3){
   now=Math.floor(now/1000)*1000;
-  if(!event||!market||!['up','down'].includes(direction)) throw Error('Choose an event, market and direction.');
+  if(!event||!market||!['up','down'].includes(direction)||!validReviewDays(days)) throw Error('Choose an event, market and direction.');
   if(s.watches.some(w=>w.event===event&&w.market===market&&w.direction===direction&&!w.outcome)) throw Error('Already watching this ripple.');
-  return {...s,watches:[...s.watches,{id:crypto.randomUUID(),event,market,direction,created:now,review:now+3*DAY}]};
+  return {...s,watches:[...s.watches,{id:crypto.randomUUID(),event,market,direction,created:now,reviewDays:days,review:now+days*DAY}]};
 }
 export function bindWatch(s,id,q,now=Date.now()){
   const w=s.watches.find(x=>x.id===id);
   if(!w||w.baseline||w.outcome) throw Error('Baseline is already set or watch missing.');
   // No backdated baseline. Quote must be observed at or after this watch was created.
   const base=quote(q,now,w.created-1);
-  return {...s,watches:s.watches.map(x=>x.id===id?{...x,baseline:base,review:base.at+3*DAY}:x)};
+  return {...s,watches:s.watches.map(x=>x.id===id?{...x,baseline:base,review:base.at+reviewDays(w)*DAY}:x)};
 }
 export function finishWatch(s,id,q,now=Date.now()){
   const w=s.watches.find(x=>x.id===id);
   if(!w?.baseline||w.outcome) throw Error('Record a baseline before the later observation.');
   const later=quote(q,now,w.baseline.at);
-  if(later.at<w.review) throw Error('The three-calendar-day review is not due yet.');
+  if(later.at<w.review) throw Error('The scheduled calendar-day review is not due yet.');
   const move=percent(w.baseline.price,later.price);
   return {...s,watches:s.watches.map(x=>x.id===id?{...x,outcome:{...later,move,matched:w.direction==='up'?move>0:move<0}}:x)};
 }
-export function enter(s, {event,symbol,amount,q,consent},now=Date.now()){
-  if(!consent||!event||typeof symbol!=='string'||!/^[A-Z0-9.:-]{1,20}$/.test(symbol)||!Number.isFinite(amount)||amount<1||amount>10||amount>cash(s)+1e-8) throw Error('Confirm paper-only, a valid USD ticker and a $1–$10 amount within virtual cash.');
+export function enter(s, {event,symbol,amount,q,consent,days=3},now=Date.now()){
+  if(!consent||!event||!validReviewDays(days)||typeof symbol!=='string'||!/^[A-Z0-9.:-]{1,20}$/.test(symbol)||!Number.isFinite(amount)||amount<1||amount>10||amount>cash(s)+1e-8) throw Error('Confirm paper-only, a valid USD ticker and a $1–$10 amount within virtual cash.');
   const entry=quote(q,now);
-  return {...s,trades:[...s.trades,{id:crypto.randomUUID(),event,symbol,amount,entry,created:now,review:now+3*DAY}]};
+  return {...s,trades:[...s.trades,{id:crypto.randomUUID(),event,symbol,amount,entry,created:now,reviewDays:days,review:now+days*DAY}]};
 }
 export function close(s,id,q,consent,now=Date.now()){
   const t=s.trades.find(x=>x.id===id);
@@ -67,7 +69,7 @@ export function pnl(t){return t.exit?t.amount*(t.exit.price/t.entry.price-1):nul
 export function validState(s){
   if(!s||s.version!==1||!Array.isArray(s.watches)||!Array.isArray(s.trades)) return false;
   const q=x=>x&&Number.isFinite(x.price)&&x.price>0&&Number.isFinite(x.at)&&goodUrl(x.source);
-  return s.trades.every(t=>typeof t.id==='string'&&typeof t.event==='string'&&/^[A-Z0-9.:-]{1,20}$/.test(t.symbol)&&t.amount>=1&&t.amount<=10&&q(t.entry)&&Number.isFinite(t.created)&&t.review===t.created+3*DAY&&(!t.exit||q(t.exit)&&t.exit.at>Math.max(t.created,t.entry.at))) &&
-  s.watches.every(w=>typeof w.id==='string'&&typeof w.event==='string'&&typeof w.market==='string'&&['up','down'].includes(w.direction)&&Number.isFinite(w.created)&&Number.isFinite(w.review)&&(!w.baseline||q(w.baseline)&&w.baseline.at>=w.created&&w.review===w.baseline.at+3*DAY)&&(!w.outcome||w.baseline&&q(w.outcome)&&w.outcome.at>=w.review&&w.outcome.move===percent(w.baseline.price,w.outcome.price)&&w.outcome.matched===(w.direction==='up'?w.outcome.move>0:w.outcome.move<0))) &&
+  return s.trades.every(t=>typeof t.id==='string'&&typeof t.event==='string'&&/^[A-Z0-9.:-]{1,20}$/.test(t.symbol)&&t.amount>=1&&t.amount<=10&&q(t.entry)&&Number.isFinite(t.created)&&validReviewDays(reviewDays(t))&&t.review===t.created+reviewDays(t)*DAY&&(!t.exit||q(t.exit)&&t.exit.at>Math.max(t.created,t.entry.at))) &&
+  s.watches.every(w=>typeof w.id==='string'&&typeof w.event==='string'&&typeof w.market==='string'&&['up','down'].includes(w.direction)&&Number.isFinite(w.created)&&Number.isFinite(w.review)&&validReviewDays(reviewDays(w))&&w.review===(w.baseline?w.baseline.at:w.created)+reviewDays(w)*DAY&&(!w.baseline||q(w.baseline)&&w.baseline.at>=w.created)&&(!w.outcome||w.baseline&&q(w.outcome)&&w.outcome.at>=w.review&&w.outcome.move===percent(w.baseline.price,w.outcome.price)&&w.outcome.matched===(w.direction==='up'?w.outcome.move>0:w.outcome.move<0))) &&
   new Set([...s.trades,...s.watches].map(x=>x.id)).size===s.trades.length+s.watches.length&&cash(s)>=-1e-8;
 }

@@ -8,7 +8,7 @@ root: `python3 -m http.server 8000`, then `http://localhost:8000/alpha2/`.
 
 - Today: three short answers (event, potential ripple, next action), one visible
   market chain, optional individually expandable historical events; a real
-  dated Brent/WTI chart and 1/5/10/30-observation changes.
+  dated Brent/WTI chart and 1/5/10/30-observation changes; the chart includes both endpoints (five intervals means six prices).
 - A 15 December 2026 editorial snapshot of the EIA 8 December oil report and
   9 December Federal Reserve decision. The EIA daily tables were sourced on
   15 December and published 9 December; their latest observations are 8 December.
@@ -28,8 +28,8 @@ root: `python3 -m http.server 8000`, then `http://localhost:8000/alpha2/`.
   are missing. No Likely claims.
 - A watch records the current local time, fixed event/market/direction, requires
   a source URL and later baseline observation, then requires another observation
-  at least three calendar days after baseline. No result can be backfilled
-  early. The three-day interval is a review convention, not an empirical
+  at least the chosen review interval after baseline (default three calendar days). No result can be backfilled
+  early. The calendar-day interval is a review convention, not an empirical
   reversal claim. Selected 2019 and 2022 examples show opposite subsequent oil
   paths; the 2019 airline share changes are contemporaneous reported moves.
 - Paper-only manual entry of an observed USD instrument quote and its timestamp
@@ -39,11 +39,45 @@ root: `python3 -m http.server 8000`, then `http://localhost:8000/alpha2/`.
   be watched but not used as automatically supplied fills. Manual quotes are
   user assertions and not independently verified. No shorting, leverage,
   real orders, broker connection, costs, corporate-action adjustments or
-  automatically inferred exit. Review prompts appear when the review is due.
+  automatically inferred exit. Review prompts appear when the review is due or a new linked short-term downward benchmark movement is observed. The underlying benchmark is not the instrument quote.
 - Browser-local isolated journal; previous ALPHA keys untouched. No user
   quote data is sent to EIA, site server, GitHub or elsewhere. Export is a local
   JSON file, not a verified timestamp service. No trained/validated prediction
   or learning claim; the journal supplies future observations for later analysis.
+
+## Price-first historical movement ideas
+
+The user's goal is ordinary actionable-scale changes as well as major events.
+Fixed exploratory move thresholds/horizons (elapsed observation intervals):
+
+| Lookback | Absolute trigger | Later horizon |
+| --- | --- | --- |
+| 1 | 1.5% | 3 |
+| 5 | 1% | 5 |
+| 20 | 4% | 10 |
+| 30 | 6% | 10 |
+
+The pinned public 2006–2026 EIA capture generates all 32 combinations
+(two source markets, two target markets, four lookbacks, two signs).
+Non-overlap covers the whole source/outcome window within each rule and
+period, but overlapping rules are not independent. Cross-oil data shares
+common observations; price association is not causation. Outcomes use
+a one-observation delay and also show zero-delay sensitivity; historic
+release clocks and vintage data are unavailable. Exclude nonpositive
+price windows without altering the original observations. Historical
+coverage stops 2026-11-06. The 0.5% move-size sensitivity is illustrative,
+not an actual cost. Possible requires at least 20 cases, majority and
+median direction agreement in two periods of at least 8 cases each, an
+absolute combined median at least 0.5%, and consistent lag sensitivity.
+Otherwise Watch, no directional suggestion. No Likely tier, no forward
+validation, benchmark controls, multiplicity adjustment or estimated
+trade returns. The dated Dec 8 reference yielded three Possible
+directional hypotheses and four mixed Watch flags. Review reminders can
+be selected in calendar days and are not historical observation horizons.
+No short sale, default trade quote, real transaction or automatic sell.
+
+Reproduce: `python alpha2/generate_movement_evidence.py --check` uses
+the existing pinned public CSV captures and verifies their hashes.
 
 ## Source notes
 
@@ -69,7 +103,7 @@ result or private vendor price archive is included.
 
 ## Tests and deployment
 
-`node --test tests/alpha2.test.mjs` (8 passing local tests).
+`node --test tests/alpha2.test.mjs` (10 passing local tests); `python tests/test_alpha2_movement.py` (1 passing reproducibility test).
 `python tests/alpha2_browser_test.py --browser chromium` and
 `--browser webkit` are registered in the existing required CI gate.
 Local cloud browser inspected the Today layout and independently exercised
@@ -79,8 +113,6 @@ run was blocked because the Chromium executable was missing in this executor.
 GitHub CI supplies real engines; physical iPad Safari and final-head
 CI results remain to verify.
 
-The separate owner-only Site includes just the seven files in this directory
+The separate owner-only Site includes just the nine files in this directory
 needed at runtime (HTML, CSS, JS) and no test journals/fixtures, keys or
 restricted market data. The original Alpha 1 preview remains untouched.
-
-Owner-only preview: [https://market-ripple-alpha-two.g86hz2pjsh.chatgpt.site](https://market-ripple-alpha-two.g86hz2pjsh.chatgpt.site).
